@@ -36,37 +36,44 @@
     }
     .brand h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
     .brand small { display: block; color: var(--muted); font-size: 12px; }
-    .langs { display: flex; gap: 8px; }
-    .langs a {
-      color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 700;
-      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    .lang-picker select {
+      color: var(--ink); background: #fff; border: 1px solid var(--line);
+      border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 13px;
+      font-weight: 700; max-width: 100%;
     }
-    .langs a:hover { border-color: var(--accent-dark); }
+    .lang-picker select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 22px;
       padding: 26px 24px; box-shadow: 0 8px 24px rgba(24, 37, 30, 0.04);
-    }
-    .template-note {
-      background: #fff7d6; border: 1px solid #ecd886; color: #5a4700;
-      padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px;
     }
     .meta { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
     h2 { font-size: 22px; margin: 3px 0 8px; letter-spacing: -0.02em; }
     h3 { font-size: 16px; margin: 22px 0 6px; }
     p { margin: 9px 0; }
-    ul { margin: 8px 0 12px; padding-left: 22px; }
+    ul { margin: 8px 0 12px; padding-inline-start: 22px; }
     li { margin: 5px 0; }
     a { color: var(--accent-dark); }
-    .placeholder { background: #fff1b8; color: #574600; padding: 2px 5px; border-radius: 5px; font-weight: 700; }
     .muted { color: var(--muted); }
-    .divider { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
-    .zh { direction: ltr; }
     .footer { color: var(--muted); font-size: 12px; margin-top: 20px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .noscript-note {
+      background: #fff7d6; border: 1px solid #ecd886; color: #5a4700;
+      padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px;
+    }
+    .js .lang-section { display: none; }
+    .js .lang-section.active { display: block; }
+    [dir="rtl"] { text-align: right; }
     @media (max-width: 600px) {
       .card { padding: 20px 16px; border-radius: 18px; }
       .brand h1 { font-size: 19px; }
+      .lang-picker { width: 100%; }
+      .lang-picker select { width: 100%; }
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <main class="wrap">
@@ -75,18 +82,46 @@
       <div class="pin" aria-hidden="true">●</div>
       <div>
         <h1>LocationShift <span class="muted">/ 移步</span></h1>
-        <small>Privacy Policy · 隐私权政策</small>
+        <small id="policy-subtitle">Privacy Policy</small>
       </div>
     </div>
-    <nav class="langs" aria-label="Language">
-      <a href="#english">English</a>
-      <a href="#chinese">简体中文</a>
-    </nav>
+    <label class="lang-picker">
+      <span class="sr-only">Language</span>
+      <select id="language-select" aria-label="Language">
+          <option value="en-US">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-HK">繁體中文（香港）</option>
+          <option value="zh-TW">繁體中文（台灣）</option>
+          <option value="ja-JP">日本語</option>
+          <option value="ko-KR">한국어</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="fr-FR">Français</option>
+          <option value="es-ES">Español</option>
+          <option value="pt-BR">Português (Brasil)</option>
+          <option value="it-IT">Italiano</option>
+          <option value="ru-RU">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="id-ID">Bahasa Indonesia</option>
+          <option value="vi-VN">Tiếng Việt</option>
+          <option value="th-TH">ไทย</option>
+          <option value="tr-TR">Türkçe</option>
+          <option value="nl-NL">Nederlands</option>
+          <option value="pl-PL">Polski</option>
+      </select>
+    </label>
   </div>
 
+  <noscript>
+    <style>.lang-picker { display: none; }</style>
+    <div class="card noscript-note">
+      JavaScript is disabled. All language versions are shown below; use your browser's find function to locate your language.
+    </div>
+  </noscript>
+
   <div class="card">
-<section id="english" lang="en">
-      <h2>Privacy Policy</h2>
+    <section id="lang-en-US" class="lang-section active" data-lang="en-US" lang="en-US" dir="ltr">
+<h2>Privacy Policy</h2>
       <p class="meta">LocationShift (移步) · Android app package: com.yibu.mocklocation</p>
       <p class="meta">Effective date: 2026/12/26</p>
       <p>
@@ -206,10 +241,8 @@
         Email: smartapp_2026@foxmail.com</p>
     </section>
 
-    <hr class="divider">
-
-    <section id="chinese" class="zh" lang="zh-Hans">
-      <h2>隐私权政策</h2>
+    <section id="lang-zh-CN" class="lang-section" data-lang="zh-CN" lang="zh-CN" dir="ltr">
+<h2>隐私权政策</h2>
       <p class="meta">LocationShift（移步） · Android 应用包名：com.yibu.mocklocation</p>
       <p class="meta">生效日期：2026/12/26</p>
       <p>
@@ -311,9 +344,2107 @@
         开发者：SmartApp_Team<br>
         邮箱：smartapp_2026@foxmail.com</p>
     </section>
+
+    <section id="lang-zh-HK" class="lang-section" data-lang="zh-HK" lang="zh-HK" dir="ltr">
+<h2>私隱政策</h2>
+      <p class="meta">LocationShift（移步） · Android 應用程式套件名稱：com.yibu.mocklocation</p>
+      <p class="meta">生效日期：2026/12/26</p>
+      <p>
+        LocationShift（移步，以下稱「本應用程式」）由 SmartApp_Team（以下稱「我們」）開發及營運。
+        本私隱政策說明當您使用本應用程式時，我們如何處理資訊。
+        本政策不適用於 Google 服務，該等服務適用 Google 自身的私隱政策。
+      </p>
+
+      <h3>1. 儲存在您裝置上的資訊</h3>
+      <p>
+        本應用程式會將以下資訊儲存在應用程式私有儲存空間內：已儲存的地點及收藏、您選取的位置、本機模擬紀錄、
+        懸浮控制球及震動回饋等偏好設定、Remove Ads 權益，以及廣告頻率計數。我們不會營運接收此等資訊的伺服器，
+        亦不會將此等資訊上載至我們的伺服器。資訊會一直保留在您的裝置上，直至您清除本應用程式的資料或解除安裝本應用程式。
+        如您啟用 Android 備份，您的裝置或備份服務提供者可能會將應用程式資料納入裝置備份；這由您的 Android 備份設定控制。
+      </p>
+
+      <h3>2. 位置及其他權限</h3>
+      <p>
+        本應用程式要求精確及大約位置權限，以支援 Android 的模擬位置功能及位置模擬流程。
+        本應用程式本身的程式碼不會將您裝置的真實精確位置傳送至我們營運的伺服器。
+        Android 會將模擬的位置標示為「模擬位置」。廣告 SDK 可能會按下文所述處理大約位置。
+      </p>
+      <ul>
+        <li>通知用於顯示前景模擬狀態；我們不會發送行銷通知。</li>
+        <li>前台服務及位置權限用於在模擬進行期間保持其運行。</li>
+        <li>Google Play Billing 僅用於提供可選的 Remove Ads 一次性購買。</li>
+        <li>本應用程式及整合的 SDK 可能會按本政策所述使用網絡存取及 advertising ID。</li>
+      </ul>
+
+      <h3>3. Google 服務及第三方</h3>
+      <p>
+        本應用程式使用 Google 服務。當您使用地圖或搜尋時，地圖請求、搜尋字詞，以及您輸入或選取的座標可能會傳送予 Google，以提供地圖圖塊、地理編碼及相關功能。
+        Google 的私隱政策適用於該等服務：
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>。
+      </p>
+      <p>
+        本應用程式透過 Google Mobile Ads SDK（GMA Next-Gen SDK）展示廣告，並使用 Google User Messaging Platform（UMP）處理同意事項。
+        根據 Google 的公開資料披露，廣告 SDK 會自動收集並分享大約位置（裝置的 IP 位址，以及使用者允許時的粗略位置）、使用者與產品的互動、診斷資訊
+        （例如崩潰記錄、應用程式啟動時間、卡頓率及能源使用量），以及裝置或帳戶識別碼（例如 Android advertising ID、app set ID，以及在適用情況下與裝置上已登入帳戶相關聯的識別碼）。
+        此等資料類型會為廣告、分析及防止欺詐目的而收集及分享。Google 表示，此等資料在傳輸過程中以 TLS 加密。
+        廣告 SDK 可能會與 Google 的廣告合作夥伴分享資料。點擊廣告可能會讓您前往第三方網站或應用程式，而該等網站或應用程式的私隱實務並非我們所能控制。
+      </p>
+      <p>
+        Google Play Billing 負責處理購買。我們會接收提供 Remove Ads 權益所需的商品及購買狀態，並將其儲存於本機；
+        我們不會接收您的完整付款卡或銀行資料。該購買適用 Google Play 本身的條款及私隱實務。
+      </p>
+      <p class="muted">
+        如您購買 Remove Ads，本應用程式在日後啟動時不會初始化廣告 SDK。Google Play 仍可能處理購買及帳戶資料以管理該權益。
+      </p>
+
+      <h3>4. 我們如何使用及分享資訊</h3>
+      <p>
+        我們使用資訊以提供應用程式功能、展示廣告、處理可選的購買、維護安全、回應請求及遵守適用法律。
+        我們不會出售您的個人資料。我們按上文所述與 Google 及其廣告合作夥伴分享有限資訊以提供廣告，並與 Google Play 分享以處理購買。
+        該等服務提供者可能會依據其自身的私隱政策處理資訊。
+      </p>
+
+      <h3>5. 您的選擇與權利</h3>
+      <ul>
+        <li>您可以在 Android 設定中授予或撤銷位置、通知及其他權限。</li>
+        <li>如 UMP 有此要求，本應用程式的「我的」頁面會提供「廣告私隱選項」入口，以更改或撤回廣告同意。</li>
+        <li>您可以使用裝置的廣告設定重設或刪除 Android advertising ID。</li>
+        <li>您可以在 Android 設定中清除本應用程式的本機資料，或解除安裝本應用程式。</li>
+        <li>您可以透過 Google Play 恢復 Remove Ads 購買。</li>
+        <li>視您居住的地區而定，您可能有權查閱、更正、刪除、限制或反對處理，或撤回同意。請使用下方的聯絡方式與我們聯絡。本應用程式沒有帳戶系統，我們亦不維護伺服器端的使用者設定檔，因此我們可能無法在我們的系統中識別您的身分。我們會按照適用法律的要求作出回應。</li>
+      </ul>
+
+      <h3>6. 安全與保留</h3>
+      <p>
+        本機應用程式資料儲存於應用程式私有儲存空間。本應用程式及其 SDK 所使用的網絡服務採用加密連線，包括廣告 SDK 使用的 TLS。
+        任何儲存或傳輸方式均非絕對安全。我們會將本機資料保留在您的裝置上，直至您清除該等資料或解除安裝本應用程式；
+        第三方服務提供者則按其自身政策保留資料。
+      </p>
+
+      <h3>7. 兒童私隱</h3>
+      <p>
+        本應用程式並非以兒童為對象，亦非供 13 歲以下兒童（或您當地法律規定的較高最低年齡）使用。
+        我們不會在知情的情況下收集兒童的個人資料。如您認為有兒童透過本應用程式提供資料，請與我們聯絡，我們會採取適當措施。
+        廣告及 Google 服務仍可能按 Google 的政策處理資料。
+      </p>
+
+      <h3>8. 國際使用者</h3>
+      <p>
+        Google 及其服務提供者可能會在您居住國家以外的國家處理資訊。請參閱 Google 的私隱政策，以了解其國際資料處理方式。
+        本應用程式不維護自身的國際伺服器基礎設施。
+      </p>
+
+      <h3>9. 本政策的變更</h3>
+      <p>
+        我們可能不時更新本私隱政策。我們會在此處發佈更新版本並更改生效日期。如法律要求，我們會提供額外通知。
+        更新後繼續使用本應用程式，即表示您已閱讀更新後的政策。
+      </p>
+
+      <h3>10. 聯絡我們</h3>
+      <p>
+        開發者：SmartApp_Team<br>
+        電郵：smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-zh-TW" class="lang-section" data-lang="zh-TW" lang="zh-TW" dir="ltr">
+<h2>隱私權政策</h2>
+      <p class="meta">LocationShift（移步） · Android 應用程式套件名稱：com.yibu.mocklocation</p>
+      <p class="meta">生效日期：2026/12/26</p>
+      <p>
+        LocationShift（移步，以下稱「本應用程式」）由 SmartApp_Team（以下稱「我們」）開發及營運。
+        本隱私權政策說明當您使用本應用程式時，我們如何處理資料。
+        本政策不適用於 Google 服務，該等服務適用 Google 自身的隱私權政策。
+      </p>
+
+      <h3>1. 儲存在您裝置上的資料</h3>
+      <p>
+        本應用程式會將以下資料儲存在應用程式私有儲存空間內：已儲存的地點與收藏、您選取的位置、本機模擬紀錄、
+        懸浮控制球與震動回饋等偏好設定、Remove Ads 權益，以及廣告頻率計數。我們不會營運接收這些資料的伺服器，
+        也不會將這些資料上傳至我們的伺服器。這些資料會一直保留在您的裝置上，直到您清除本應用程式的資料或解除安裝本應用程式。
+        如您啟用 Android 備份，您的裝置或備份服務提供者可能會將應用程式資料納入裝置備份；這由您的 Android 備份設定控制。
+      </p>
+
+      <h3>2. 位置與其他權限</h3>
+      <p>
+        本應用程式要求精確及大約位置權限，以支援 Android 的模擬位置功能及位置模擬流程。
+        本應用程式本身的程式碼不會將您裝置的真實精確位置傳送至我們營運的伺服器。
+        Android 會將模擬的位置標示為「模擬位置」。廣告 SDK 可能會依下文所述處理大約位置。
+      </p>
+      <ul>
+        <li>通知用於顯示前景模擬狀態；我們不會傳送行銷通知。</li>
+        <li>前景服務及位置權限用於在模擬進行期間保持其運作。</li>
+        <li>Google Play Billing 僅用於提供可選的 Remove Ads 一次性購買。</li>
+        <li>本應用程式及整合的 SDK 可能會依本政策所述使用網路存取及 advertising ID。</li>
+      </ul>
+
+      <h3>3. Google 服務與第三方</h3>
+      <p>
+        本應用程式使用 Google 服務。當您使用地圖或搜尋時，地圖請求、搜尋字詞，以及您輸入或選取的座標可能會傳送給 Google，以提供地圖圖塊、地理編碼及相關功能。
+        Google 的隱私權政策適用於這些服務：
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>。
+      </p>
+      <p>
+        本應用程式透過 Google Mobile Ads SDK（GMA Next-Gen SDK）顯示廣告，並使用 Google User Messaging Platform（UMP）處理同意事項。
+        根據 Google 的公開資料揭露，廣告 SDK 會自動收集並分享大約位置（裝置的 IP 位址，以及使用者允許時的粗略位置）、使用者與產品的互動、診斷資訊
+        （例如當機紀錄、應用程式啟動時間、卡頓率與能源使用量），以及裝置或帳號識別碼（例如 Android advertising ID、app set ID，以及適用時與裝置上已登入帳號相關聯的識別碼）。
+        這些資料類型會為廣告、分析及防範詐欺目的而收集及分享。Google 表示，這些資料在傳輸過程中以 TLS 加密。
+        廣告 SDK 可能會與 Google 的廣告合作夥伴分享資料。點擊廣告可能會帶您前往第三方網站或應用程式，而該等網站或應用程式的隱私實務並非我們所能控制。
+      </p>
+      <p>
+        Google Play Billing 負責處理購買。我們會收到提供 Remove Ads 權益所需的產品及購買狀態，並將其儲存於本機；
+        我們不會收到您的完整付款卡或銀行資料。此購買適用 Google Play 本身的條款與隱私實務。
+      </p>
+      <p class="muted">
+        如您購買 Remove Ads，本應用程式在後續啟動時不會初始化廣告 SDK。Google Play 仍可能處理購買及帳號資料以管理該權益。
+      </p>
+
+      <h3>4. 我們如何使用與分享資料</h3>
+      <p>
+        我們使用資料以提供應用程式功能、顯示廣告、處理選購交易、維護安全、回應請求及遵守適用法律。
+        我們不會出售您的個人資料。我們依上述方式與 Google 及其廣告合作夥伴分享有限資料以提供廣告，並與 Google Play 分享以處理購買。
+        這些服務提供者可能會依其自身的隱私權政策處理資料。
+      </p>
+
+      <h3>5. 您的選擇與權利</h3>
+      <ul>
+        <li>您可以在 Android 設定中授予或撤銷位置、通知及其他權限。</li>
+        <li>如 UMP 有此要求，本應用程式的「我的」頁面會提供「廣告隱私選項」入口，以變更或撤回廣告同意。</li>
+        <li>您可以使用裝置的廣告設定重設或刪除 Android advertising ID。</li>
+        <li>您可以在 Android 設定中清除本應用程式的本機資料，或解除安裝本應用程式。</li>
+        <li>您可以透過 Google Play 恢復 Remove Ads 購買。</li>
+        <li>視您居住的地區而定，您可能有權查閱、更正、刪除、限制或反對處理，或撤回同意。請使用下方的聯絡方式與我們聯絡。本應用程式沒有帳號系統，我們亦不維護伺服器端的使用者設定檔，因此我們可能無法在我們的系統中識別您的身分。我們會依適用法律的要求作出回應。</li>
+      </ul>
+
+      <h3>6. 安全與保留</h3>
+      <p>
+        本機應用程式資料儲存於應用程式私有儲存空間。本應用程式及其 SDK 所使用的網路服務採用加密連線，包括廣告 SDK 使用的 TLS。
+        任何儲存或傳輸方式都無法保證完全安全。我們會將本機資料保留在您的裝置上，直到您清除該等資料或解除安裝本應用程式；
+        第三方服務提供者則依其自身政策保留資料。
+      </p>
+
+      <h3>7. 兒童隱私</h3>
+      <p>
+        本應用程式並非以兒童為對象，亦無意供 13 歲以下兒童（或您當地法律規定的較高最低年齡）使用。
+        我們不會在知情的情況下收集兒童的個人資料。如您認為有兒童透過本應用程式提供資料，請與我們聯絡，我們將採取適當措施。
+        廣告與 Google 服務仍可能依 Google 的政策處理資料。
+      </p>
+
+      <h3>8. 國際使用者</h3>
+      <p>
+        Google 及其服務提供者可能會在您居住國家以外的國家處理資料。請檢閱 Google 的隱私權政策，以瞭解其國際資料處理方式。
+        本應用程式不維護自身的國際伺服器基礎設施。
+      </p>
+
+      <h3>9. 本政策的變更</h3>
+      <p>
+        我們可能不時更新本隱私權政策。我們會在此處公布更新版本並變更生效日期。如法律要求，我們將提供額外通知。
+        更新後繼續使用本應用程式，即表示您已閱讀更新後的政策。
+      </p>
+
+      <h3>10. 聯絡我們</h3>
+      <p>
+        開發者：SmartApp_Team<br>
+        電子郵件：smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-ja-JP" class="lang-section" data-lang="ja-JP" lang="ja-JP" dir="ltr">
+<h2>プライバシーポリシー</h2>
+      <p class="meta">LocationShift · Android アプリ パッケージ名: com.yibu.mocklocation</p>
+      <p class="meta">発効日: 2026/12/26</p>
+      <p>
+        LocationShift（以下「本アプリ」といいます）は、SmartApp_Team（以下「当社」といいます）が開発および運営しています。
+        本プライバシーポリシーは、お客様が本アプリを使用するときに当社が情報をどのように取り扱うかを説明するものです。
+        本ポリシーは Google のサービスには適用されず、Google のサービスには Google 独自のプライバシーポリシーが適用されます。
+      </p>
+
+      <h3>1. 端末に保存される情報</h3>
+      <p>
+        本アプリは、次の情報をアプリ専用のストレージに保存します：保存済みの場所およびお気に入り、選択した場所、ローカルのシミュレーション履歴、
+        フローティング操作や触覚フィードバックなどの設定、Remove Ads の権利、および広告の頻度カウンター。
+        当社は、これらの情報を受け取るサーバーを運営しておらず、当社のサーバーにこれらの情報をアップロードすることもありません。
+        この情報は、お客様が本アプリのデータを消去するか、本アプリをアンインストールするまで端末に残ります。
+        Android のバックアップを有効にしている場合、端末またはバックアップ プロバイダーがアプリのデータを端末のバックアップに含めることがあります。
+        これは Android のバックアップ設定によって管理されます。
+      </p>
+
+      <h3>2. 位置情報とその他の権限</h3>
+      <p>
+        本アプリは、Android の仮の現在地情報機能および位置シミュレーションの流れをサポートするため、正確な位置情報とおおよその位置情報の権限を求めます。
+        本アプリ自体のコードは、お客様の端末の実際の正確な位置情報を、当社が運営するサーバーに送信しません。
+        Android は、シミュレートされた位置情報を「仮の現在地情報」として表示します。広告 SDK は、以下に記載するとおり、おおよその位置情報を処理する場合があります。
+      </p>
+      <ul>
+        <li>通知はフォアグラウンドのシミュレーション状態を表示するために使用されます。当社はマーケティング通知を送信しません。</li>
+        <li>フォアグラウンド サービスと位置情報の権限は、シミュレーションの使用中、その実行を維持するために使用されます。</li>
+        <li>Google Play Billing は、オプションの 1 回限りの Remove Ads 購入を提供するためにのみ使用されます。</li>
+        <li>本アプリおよび組み込み SDK は、本ポリシーに記載するとおり、ネットワーク アクセスおよび advertising ID を使用する場合があります。</li>
+      </ul>
+
+      <h3>3. Google のサービスと第三者</h3>
+      <p>
+        本アプリは Google のサービスを使用しています。地図または検索を使用すると、地図リクエスト、検索語、およびお客様が入力または選択した座標が Google に送信され、地図タイル、ジオコーディングおよび関連機能の提供に使用される場合があります。
+        これらのサービスには Google のプライバシーポリシーが適用されます：
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>。
+      </p>
+      <p>
+        本アプリは、Google Mobile Ads SDK（GMA Next-Gen SDK）を通じて広告を表示し、同意の取得に Google User Messaging Platform（UMP）を使用します。
+        Google が公開しているデータ開示によると、広告 SDK は、おおよその位置情報（端末の IP アドレス、およびユーザーが許可した場合は大まかな位置情報）、ユーザーと製品のインタラクション、診断情報
+        （クラッシュ ログ、アプリの起動時間、ハング率、エネルギー使用量など）、および端末またはアカウントの識別子（Android advertising ID、app set ID、および該当する場合は端末にサインインしているアカウントに関連付けられた識別子など）を自動的に収集して共有します。
+        これらのデータは、広告、分析、および不正防止の目的で収集および共有されます。Google は、このデータが TLS を使用して転送中に暗号化されると述べています。
+        広告 SDK は、Google の広告パートナーとデータを共有する場合があります。広告をクリックすると、当社がそのプライバシーの取扱いを管理していない第三者のウェブサイトまたはアプリに移動する場合があります。
+      </p>
+      <p>
+        Google Play Billing が購入を処理します。当社は、Remove Ads の権利を提供するために必要な製品および購入ステータスを受け取り、これを端末内に保存します。
+        当社は、お客様の支払いカードまたは銀行の詳細情報の全体を受け取ることはありません。購入には Google Play 自体の利用規約およびプライバシー慣行が適用されます。
+      </p>
+      <p class="muted">
+        Remove Ads を購入した場合、本アプリは以降の起動時に広告 SDK を初期化しません。Google Play は、権利を管理するために購入およびアカウント データを処理する場合があります。
+      </p>
+
+      <h3>4. 情報の利用および共有方法</h3>
+      <p>
+        当社は、アプリの機能を提供し、広告を表示し、オプションの購入を処理し、セキュリティを維持し、リクエストに対応し、適用法を遵守するために情報を使用します。
+        当社はお客様の個人情報を販売しません。当社は、広告を提供するために上記のとおり Google およびその広告パートナーと限定的な情報を共有し、購入を処理するために Google Play と共有します。
+        これらの事業者は、独自のプライバシーポリシーに基づいて情報を処理する場合があります。
+      </p>
+
+      <h3>5. お客様の選択と権利</h3>
+      <ul>
+        <li>Android の設定で、位置情報、通知、その他の権限を許可または取り消すことができます。</li>
+        <li>UMP が求めている場合、本アプリの「プロフィール」ページに「広告のプライバシー オプション」の項目があり、広告の同意を変更または取り消すことができます。</li>
+        <li>端末の広告設定を使用して、Android advertising ID をリセットまたは削除できます。</li>
+        <li>Android の設定で本アプリのローカル データを消去するか、本アプリをアンインストールできます。</li>
+        <li>Google Play を通じて Remove Ads の購入を復元できます。</li>
+        <li>お住まいの地域によっては、アクセス、訂正、削除、処理の制限または異議、同意の撤回の権利をお持ちの場合があります。下記の連絡先までご連絡ください。本アプリにはアカウント システムがなく、当社はサーバー側のユーザー プロフィールを維持していないため、当社のシステム内でお客様を特定できない場合があります。当社は、適用法の要件に従って対応します。</li>
+      </ul>
+
+      <h3>6. セキュリティと保持</h3>
+      <p>
+        アプリのローカル データは、アプリ専用のストレージに保存されます。本アプリおよびその SDK が使用するネットワーク サービスは暗号化された接続を使用しており、広告 SDK については TLS を使用しています。
+        保存または送信の方法で完全に安全なものはありません。当社は、お客様が消去するか本アプリをアンインストールするまで、ローカル データを端末内に保持します。
+        第三者のサービス提供者は、独自のポリシーに従ってデータを保持します。
+      </p>
+
+      <h3>7. 児童のプライバシー</h3>
+      <p>
+        本アプリは児童を対象としておらず、13 歳未満の児童（またはお住まいの地域の法令で定められたより高い最低年齢）が使用することを想定していません。
+        当社は、児童から個人情報を故意に収集しません。児童が本アプリを通じて情報を提供したと思われる場合は、当社までご連絡ください。当社は適切な措置を講じます。
+        広告および Google のサービスは、Google のポリシーに記載するとおりデータを処理する場合があります。
+      </p>
+
+      <h3>8. 国際的なユーザー</h3>
+      <p>
+        Google およびそのサービス提供者は、お客様がお住まいの国以外の国で情報を処理する場合があります。国際的なデータ処理については、Google のプライバシーポリシーをご確認ください。
+        本アプリは独自の国際サーバー基盤を維持していません。
+      </p>
+
+      <h3>9. 本ポリシーの変更</h3>
+      <p>
+        当社は本プライバシーポリシーを随時更新することがあります。更新版をここに掲載し、発効日を変更します。法令により必要な場合は、追加の通知を行います。
+        更新後も本アプリの使用を継続することをもって、お客様が更新後のポリシーをお読みいただいたものとみなされます。
+      </p>
+
+      <h3>10. お問い合わせ</h3>
+      <p>
+        開発者: SmartApp_Team<br>
+        メール: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-ko-KR" class="lang-section" data-lang="ko-KR" lang="ko-KR" dir="ltr">
+<h2>개인정보 처리방침</h2>
+      <p class="meta">LocationShift (移步) · Android 앱 패키지: com.yibu.mocklocation</p>
+      <p class="meta">시행일: 2026/12/26</p>
+      <p>
+        LocationShift(이하 “앱”)는 SmartApp_Team(이하 “당사”)이 개발 및 운영합니다.
+        본 개인정보 처리방침은 사용자가 앱을 사용할 때 당사가 정보를 처리하는 방법을 설명합니다.
+        본 방침은 Google 서비스에는 적용되지 않으며, Google 서비스에는 Google의 자체 개인정보 처리방침이 적용됩니다.
+      </p>
+
+      <h3>1. 기기에 저장되는 정보</h3>
+      <p>
+        앱은 다음 정보를 앱 전용 저장공간에 로컬로 저장합니다: 저장한 장소와 즐겨찾기, 선택한 위치,
+        로컬 시뮬레이션 기록, 플로팅 컨트롤 및 햅틱 피드백과 같은 환경 설정, Remove Ads 이용 권한,
+        광고 빈도 카운터. 당사는 이러한 정보를 수신하는 서버를 운영하지 않으며, 해당 정보를 당사 서버에
+        업로드하지 않습니다. 이 정보는 사용자가 앱 데이터를 지우거나 앱을 삭제할 때까지 기기에 남아 있습니다.
+        Android 백업을 사용 설정한 경우, 기기 또는 백업 제공업체가 앱 데이터를 기기 백업에 포함할 수 있으며,
+        이는 사용자의 Android 백업 설정에 따라 결정됩니다.
+      </p>
+
+      <h3>2. 위치 및 기타 권한</h3>
+      <p>
+        앱은 Android의 모의 위치 기능과 위치 시뮬레이션 과정을 지원하기 위해 정확한 위치 및 대략적인 위치
+        권한을 요청합니다. 앱 자체 코드는 기기의 실제 정확한 위치를 당사가 운영하는 서버로 전송하지 않습니다.
+        Android는 시뮬레이션된 위치를 모의 위치로 표시합니다. 광고 SDK는 아래에 설명된 대로 대략적인 위치를
+        처리할 수 있습니다.
+      </p>
+      <ul>
+        <li>알림은 포그라운드 시뮬레이션 상태에 사용되며, 당사는 마케팅 알림을 보내지 않습니다.</li>
+        <li>포그라운드 서비스 및 위치 권한은 시뮬레이션이 사용되는 동안 계속 실행되도록 유지합니다.</li>
+        <li>Google Play Billing은 선택적인 1회성 Remove Ads 구매를 제공하는 데에만 사용됩니다.</li>
+        <li>앱 및 통합 SDK는 본 방침에 설명된 대로 네트워크 액세스와 advertising ID를 사용할 수 있습니다.</li>
+      </ul>
+
+      <h3>3. Google 서비스 및 제3자</h3>
+      <p>
+        앱은 Google 서비스를 사용합니다. 지도 또는 검색을 사용할 때, 지도 타일, 지오코딩 및 관련 기능을
+        제공하기 위해 지도 요청, 검색어, 사용자가 입력하거나 선택한 좌표가 Google로 전송될 수 있습니다.
+        해당 서비스에는 Google의 개인정보 처리방침이 적용됩니다:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        앱은 Google Mobile Ads SDK (GMA Next-Gen SDK)를 통해 광고를 표시하며, 동의를 위해
+        Google User Messaging Platform (UMP)을 사용합니다. Google이 데이터 공개 자료에서 밝힌 바에 따르면,
+        광고 SDK는 대략적인 위치(기기의 IP 주소, 사용자가 허용한 경우의 개략적 위치), 사용자 제품 상호작용,
+        진단 정보(충돌 로그, 앱 실행 시간, 앱 멈춤 빈도, 에너지 사용량 등) 및 기기 또는 계정 식별자
+        (Android advertising ID, app set ID, 해당되는 경우 기기에 로그인된 계정과 연결된 식별자 등)를
+        자동으로 수집하고 공유합니다. 이러한 데이터 유형은 광고, 분석 및 사기 방지 목적으로 수집 및
+        공유됩니다. Google은 이 데이터가 TLS를 사용하여 전송 중에 암호화된다고 밝힙니다. 광고 SDK는 Google의
+        광고 파트너와 데이터를 공유할 수 있습니다. 광고를 클릭하면 당사가 통제하지 않는 제3자 웹사이트 또는
+        앱으로 이동할 수 있습니다.
+      </p>
+      <p>
+        Google Play Billing은 구매를 처리합니다. 당사는 Remove Ads 이용 권한을 제공하는 데 필요한 상품 및
+        구매 상태를 수신하여 로컬에 저장하며, 사용자의 전체 결제 카드 정보 또는 은행 정보는 수신하지 않습니다.
+        구매에는 Google Play의 자체 약관 및 개인정보 보호 관행이 적용됩니다.
+      </p>
+      <p class="muted">
+        Remove Ads를 구매하면 앱은 이후 실행 시 광고 SDK를 초기화하지 않습니다.
+        Google Play는 해당 이용 권한을 관리하기 위해 구매 및 계정 데이터를 계속 처리할 수 있습니다.
+      </p>
+
+      <h3>4. 정보의 이용 및 공유</h3>
+      <p>
+        당사는 앱 기능 제공, 광고 표시, 선택적 구매 처리, 보안 유지, 요청 대응 및 관련 법률 준수를 위해 정보를
+        사용합니다. 당사는 사용자의 개인정보를 판매하지 않습니다. 당사는 위에서 설명한 대로 광고를 제공하기 위해
+        Google 및 그 광고 파트너와, 구매를 처리하기 위해 Google Play와 제한된 정보를 공유합니다. 이러한 제공업체는
+        자체 개인정보 처리방침에 따라 정보를 처리할 수 있습니다.
+      </p>
+
+      <h3>5. 이용자의 선택과 권리</h3>
+      <ul>
+        <li>Android 설정에서 위치, 알림 및 기타 권한을 허용하거나 철회할 수 있습니다.</li>
+        <li>UMP가 이를 요구하는 경우, 앱의 “프로필” 페이지에는 광고 동의를 변경하거나 철회하기 위한
+          “광고 개인정보 보호 옵션” 항목이 있습니다.</li>
+        <li>기기의 광고 설정에서 Android advertising ID를 재설정하거나 삭제할 수 있습니다.</li>
+        <li>Android 설정에서 앱의 로컬 데이터를 지우거나 앱을 삭제할 수 있습니다.</li>
+        <li>Google Play를 통해 Remove Ads 구매를 복원할 수 있습니다.</li>
+        <li>거주 지역에 따라 정보 열람, 정정, 삭제, 처리 제한, 처리에 대한 이의 제기 또는 동의 철회 권리를 가질 수
+          있습니다. 아래 연락처를 통해 당사에 문의하시기 바랍니다. 앱에는 계정 시스템이 없고 당사는 서버 측 사용자
+          프로필을 유지하지 않으므로, 당사 시스템에서 사용자를 식별하지 못할 수 있습니다. 당사는 관련 법률에서
+          요구하는 바에 따라 대응합니다.</li>
+      </ul>
+
+      <h3>6. 보안 및 보관</h3>
+      <p>
+        로컬 앱 데이터는 앱 전용 저장공간에 저장됩니다. 앱 및 SDK가 사용하는 네트워크 서비스는 광고 SDK의 TLS를
+        포함하여 암호화된 연결을 사용합니다. 어떤 저장 또는 전송 방식도 완전히 안전하지는 않습니다. 당사는
+        사용자가 데이터를 지우거나 앱을 삭제할 때까지 기기에 있는 로컬 데이터를 보관하며, 제3자 제공업체는 자체
+        정책에 따라 데이터를 보관합니다.
+      </p>
+
+      <h3>7. 아동의 개인정보</h3>
+      <p>
+        앱은 아동을 대상으로 하지 않으며, 13세 미만 아동(또는 사용자의 현지 법률에서 요구하는 더 높은 최소 연령)의
+        사용을 목적으로 하지 않습니다. 당사는 아동의 개인정보를 고의로 수집하지 않습니다. 아동이 앱을 통해 정보를
+        제공했다고 생각되는 경우 당사에 연락해 주시면 적절한 조치를 취하겠습니다. 광고 및 Google 서비스는 Google의
+        정책에 설명된 대로 데이터를 계속 처리할 수 있습니다.
+      </p>
+
+      <h3>8. 해외 사용자</h3>
+      <p>
+        Google 및 그 서비스 제공업체는 사용자가 거주하는 국가가 아닌 다른 국가에서 정보를 처리할 수 있습니다.
+        Google의 국제 데이터 처리에 관한 정보는 Google의 개인정보 처리방침을 확인하시기 바랍니다. 앱은 자체 국제
+        서버 인프라를 운영하지 않습니다.
+      </p>
+
+      <h3>9. 본 방침의 변경</h3>
+      <p>
+        당사는 본 개인정보 처리방침을 수시로 업데이트할 수 있습니다. 당사는 업데이트된 버전을 이곳에 게시하고
+        시행일을 변경합니다. 법률에서 요구하는 경우 당사는 추가로 고지합니다. 업데이트 후 앱을 계속 사용하는 것은
+        업데이트된 방침을 읽었음을 의미합니다.
+      </p>
+
+      <h3>10. 문의하기</h3>
+      <p>
+        개발자: SmartApp_Team<br>
+        이메일: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-de-DE" class="lang-section" data-lang="de-DE" lang="de-DE" dir="ltr">
+<h2>Datenschutzerklärung</h2>
+      <p class="meta">LocationShift (移步) · Android-App-Paket: com.yibu.mocklocation</p>
+      <p class="meta">Gültig ab: 2026/12/26</p>
+      <p>
+        LocationShift (im Folgenden „die App“) wird von SmartApp_Team (im Folgenden „wir“, „uns“ oder „unser“)
+        entwickelt und betrieben. Diese Datenschutzerklärung erläutert, wie wir mit Informationen umgehen, wenn du
+        die App verwendest. Sie gilt nicht für Dienste von Google; für diese gelten die eigenen
+        Datenschutzerklärungen von Google.
+      </p>
+
+      <h3>1. Auf deinem Gerät gespeicherte Informationen</h3>
+      <p>
+        Die App speichert die folgenden Informationen lokal im internen Speicher der App: gespeicherte Orte und
+        Favoriten, deinen ausgewählten Standort, den lokalen Simulationsverlauf, Einstellungen wie schwebende
+        Steuerung und haptisches Feedback, die Berechtigung für Remove Ads sowie Zähler für die Anzeigenfrequenz.
+        Wir betreiben keinen Server, der diese Informationen empfängt, und wir laden sie nicht auf unsere Server
+        hoch. Sie bleiben auf deinem Gerät, bis du die Daten der App löschst oder die App deinstallierst. Wenn du
+        die Android-Sicherung aktivierst, können dein Gerät oder dein Sicherungsanbieter App-Daten in eine
+        Gerätesicherung aufnehmen; dies wird durch deine Android-Sicherungseinstellungen gesteuert.
+      </p>
+
+      <h3>2. Standort und weitere Berechtigungen</h3>
+      <p>
+        Die App fordert die Berechtigung für den genauen und den ungefähren Standort an, um die
+        Mock-Standort-Funktionen von Android und den Ablauf der Standortsimulation zu unterstützen. Der eigene Code
+        der App sendet den tatsächlichen genauen Standort deines Geräts nicht an Server, die wir betreiben. Android
+        kennzeichnet simulierte Standorte als Mock-Standorte. Das Werbe-SDK kann den ungefähren Standort wie unten
+        beschrieben verarbeiten.
+      </p>
+      <ul>
+        <li>Benachrichtigungen werden für den Status der Vordergrundsimulation verwendet; wir senden keine Marketingbenachrichtigungen.</li>
+        <li>Berechtigungen für Vordergrunddienste und Standort halten eine aktive Simulation am Laufen, solange sie genutzt wird.</li>
+        <li>Google Play Billing wird ausschließlich verwendet, um den optionalen einmaligen Kauf von Remove Ads anzubieten.</li>
+        <li>Die App und integrierte SDKs können Netzwerkzugriff und eine advertising ID wie in dieser Erklärung beschrieben verwenden.</li>
+      </ul>
+
+      <h3>3. Google-Dienste und Dritte</h3>
+      <p>
+        Die App verwendet Google-Dienste. Wenn du die Karte oder die Suche verwendest, können Kartenanfragen,
+        Suchbegriffe und von dir eingegebene oder ausgewählte Koordinaten an Google gesendet werden, um
+        Kartenkacheln, Geocoding und zugehörige Funktionen bereitzustellen. Für diese Dienste gilt die
+        Datenschutzerklärung von Google:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Die App zeigt Anzeigen über das Google Mobile Ads SDK (GMA Next-Gen SDK) an und nutzt zur Einholung der
+        Einwilligung die Google User Messaging Platform (UMP). Nach der öffentlichen Datenoffenlegung von Google
+        erfasst und teilt das Werbe-SDK automatisch den ungefähren Standort (die IP-Adresse des Geräts und, wenn
+        der Nutzer dies erlaubt, den groben Standort), Nutzerinteraktionen mit Produkten, Diagnoseinformationen
+        (wie Absturzprotokolle, App-Startzeit, Hängerrate und Energieverbrauch) sowie Geräte- oder Kontokennungen
+        (wie die Android advertising ID, die app set ID und, sofern zutreffend, Kennungen, die mit auf dem Gerät
+        angemeldeten Konten verknüpft sind). Diese Datentypen werden für Werbung, Analyse und Betrugsprävention
+        erfasst und geteilt. Google gibt an, dass diese Daten bei der Übertragung mit TLS verschlüsselt werden.
+        Das Werbe-SDK kann Daten mit den Werbepartnern von Google teilen. Durch Klicken auf eine Anzeige gelangst
+        du möglicherweise zu einer Website oder App eines Drittanbieters, deren Datenschutzpraktiken wir nicht
+        kontrollieren.
+      </p>
+      <p>
+        Google Play Billing verarbeitet Käufe. Wir erhalten das Produkt und den Kaufstatus, die zur Bereitstellung
+        der Berechtigung für Remove Ads erforderlich sind, und speichern diese lokal; wir erhalten keine
+        vollständigen Zahlungskarten- oder Bankdaten von dir. Für den Kauf gelten die eigenen Bedingungen und
+        Datenschutzpraktiken von Google Play.
+      </p>
+      <p class="muted">
+        Wenn du Remove Ads kaufst, initialisiert die App das Werbe-SDK bei späteren Starts nicht.
+        Google Play kann weiterhin Kauf- und Kontodaten verarbeiten, um die Berechtigung zu verwalten.
+      </p>
+
+      <h3>4. Wie wir Informationen verwenden und teilen</h3>
+      <p>
+        Wir verwenden Informationen, um die Funktionen der App bereitzustellen, Anzeigen einzublenden, den
+        optionalen Kauf abzuwickeln, die Sicherheit zu gewährleisten, Anfragen zu beantworten und geltendes Recht
+        einzuhalten. Wir verkaufen deine personenbezogenen Daten nicht. Wir teilen begrenzte Informationen wie oben
+        beschrieben mit Google und seinen Werbepartnern, um Anzeigen bereitzustellen, und mit Google Play, um Käufe
+        abzuwickeln. Diese Anbieter können Informationen nach ihren eigenen Datenschutzerklärungen verarbeiten.
+      </p>
+
+      <h3>5. Deine Wahlmöglichkeiten und Rechte</h3>
+      <ul>
+        <li>Du kannst Standort-, Benachrichtigungs- und andere Berechtigungen in den Android-Einstellungen erteilen oder widerrufen.</li>
+        <li>Sofern UMP dies erfordert, enthält die Seite „Profil“ der App einen Eintrag „Datenschutzoptionen für Werbung“, um die Werbeeinwilligung zu ändern oder zu widerrufen.</li>
+        <li>Du kannst die Android advertising ID über die Anzeigeneinstellungen deines Geräts zurücksetzen oder löschen.</li>
+        <li>Du kannst die lokalen Daten der App in den Android-Einstellungen löschen oder die App deinstallieren.</li>
+        <li>Du kannst den Kauf von Remove Ads über Google Play wiederherstellen.</li>
+        <li>Je nachdem, wo du lebst, hast du möglicherweise Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung oder Widerspruch gegen die Verarbeitung sowie auf Widerruf der Einwilligung. Nutze die unten stehenden Kontaktdaten, um uns zu kontaktieren. Die App hat kein Kontosystem, und wir führen keine serverseitigen Nutzerprofile; daher können wir dich in unseren Systemen möglicherweise nicht identifizieren. Wir werden so reagieren, wie es das geltende Recht verlangt.</li>
+      </ul>
+
+      <h3>6. Sicherheit und Aufbewahrung</h3>
+      <p>
+        Lokale App-Daten werden im internen Speicher der App gespeichert. Die Netzwerkdienste, die die App und ihre
+        SDKs nutzen, verwenden verschlüsselte Verbindungen, einschließlich TLS für das Werbe-SDK. Keine Methode der
+        Speicherung oder Übertragung ist vollständig sicher. Wir bewahren lokale Daten auf deinem Gerät auf, bis du
+        sie löschst oder die App deinstallierst; Drittanbieter bewahren Daten nach ihren eigenen Richtlinien auf.
+      </p>
+
+      <h3>7. Datenschutz für Kinder</h3>
+      <p>
+        Die App richtet sich nicht an Kinder und ist nicht für die Nutzung durch Kinder unter 13 Jahren (oder ein
+        höheres Mindestalter, das nach dem Recht an deinem Wohnort erforderlich ist) bestimmt. Wir erfassen
+        wissentlich keine personenbezogenen Daten von Kindern. Wenn du glaubst, dass ein Kind Informationen über die
+        App bereitgestellt hat, kontaktiere uns und wir werden geeignete Schritte unternehmen. Werbung und
+        Google-Dienste können Daten weiterhin wie in den Richtlinien von Google beschrieben verarbeiten.
+      </p>
+
+      <h3>8. Internationale Nutzer</h3>
+      <p>
+        Google und seine Dienstleister können Informationen in anderen Ländern als dem Land, in dem du lebst,
+        verarbeiten. Bitte lies dir die Datenschutzerklärung von Google durch, um Informationen über die
+        internationale Datenverarbeitung von Google zu erhalten. Die App unterhält keine eigene internationale
+        Serverinfrastruktur.
+      </p>
+
+      <h3>9. Änderungen dieser Erklärung</h3>
+      <p>
+        Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Wir werden die aktualisierte Version
+        hier veröffentlichen und das Gültigkeitsdatum ändern. Soweit gesetzlich vorgeschrieben, werden wir
+        zusätzlich benachrichtigen. Die weitere Nutzung der App nach einer Aktualisierung bedeutet, dass du die
+        aktualisierte Erklärung gelesen hast.
+      </p>
+
+      <h3>10. Kontakt</h3>
+      <p>
+        Entwickler: SmartApp_Team<br>
+        E-Mail: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-fr-FR" class="lang-section" data-lang="fr-FR" lang="fr-FR" dir="ltr">
+<h2>Politique de confidentialité</h2>
+      <p class="meta">LocationShift (移步) · Package de l’application Android : com.yibu.mocklocation</p>
+      <p class="meta">Date d’entrée en vigueur : 2026/12/26</p>
+      <p>
+        LocationShift (l’« Application ») est développée et exploitée par SmartApp_Team (« nous », « notre » ou « nos »). La présente Politique de confidentialité explique comment nous traitons les informations lorsque vous utilisez l’Application. Elle ne s’applique pas aux services Google, qui sont régis par les propres politiques de confidentialité de Google.
+      </p>
+
+      <h3>1. Informations stockées sur votre appareil</h3>
+      <p>
+        L’Application stocke localement, dans un espace de stockage privé de l’application, les informations suivantes : lieux enregistrés et favoris, position que vous avez sélectionnée, historique local des simulations, préférences telles que les contrôles flottants et le retour haptique, le droit d’accès à Remove Ads et les compteurs de fréquence des publicités. Nous n’exploitons aucun serveur destiné à recevoir ces informations et nous ne les téléversons pas sur nos serveurs. Elles restent sur votre appareil jusqu’à ce que vous effaciez les données de l’Application ou désinstalliez celle-ci. Si vous activez la sauvegarde Android, votre appareil ou votre fournisseur de sauvegarde peut inclure les données de l’application dans une sauvegarde de l’appareil ; cela est contrôlé par vos paramètres de sauvegarde Android.
+      </p>
+
+      <h3>2. Localisation et autres autorisations</h3>
+      <p>
+        L’Application demande l’autorisation d’accéder à la localisation précise et approximative afin de prendre en charge les fonctionnalités de position simulée d’Android et le processus de simulation de position. Le code de l’Application lui-même n’envoie pas la localisation précise réelle de votre appareil à des serveurs que nous exploitons. Android désigne les localisations simulées comme des « positions simulées ». Le SDK publicitaire peut traiter la localisation approximative comme décrit ci-dessous.
+      </p>
+      <ul>
+        <li>Les notifications servent à afficher l’état de la simulation au premier plan ; nous n’envoyons pas de notifications à caractère marketing.</li>
+        <li>Les autorisations de service de premier plan et de localisation permettent de maintenir une simulation active pendant son utilisation.</li>
+        <li>Google Play Billing sert uniquement à proposer l’achat facultatif et unique de Remove Ads.</li>
+        <li>L’Application et les SDK intégrés peuvent utiliser l’accès au réseau et un advertising ID, comme décrit dans la présente politique.</li>
+      </ul>
+
+      <h3>3. Services Google et tiers</h3>
+      <p>
+        L’Application utilise des services Google. Lorsque vous utilisez la carte ou la recherche, les requêtes de carte, les termes de recherche et les coordonnées que vous saisissez ou sélectionnez peuvent être envoyés à Google afin de fournir les tuiles cartographiques, le géocodage et les fonctionnalités associées. La Politique de confidentialité de Google s’applique à ces services : <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        L’Application affiche des publicités au moyen du Google Mobile Ads SDK (GMA Next-Gen SDK) et utilise la solution Google User Messaging Platform (UMP) pour le consentement. Selon les informations que Google divulgue publiquement sur les données, le SDK publicitaire collecte et partage automatiquement la localisation approximative (l’adresse IP de l’appareil et la localisation grossière lorsque l’utilisateur l’autorise), les interactions de l’utilisateur avec les produits, des informations de diagnostic (telles que les journaux de plantage, le temps de lancement de l’application, la fréquence des blocages et la consommation d’énergie) et des identifiants d’appareil ou de compte (tels que l’Android advertising ID, l’app set ID et, le cas échéant, les identifiants associés aux comptes connectés sur l’appareil). Ces types de données sont collectés et partagés à des fins de publicité, d’analyse et de prévention de la fraude. Google indique que ces données sont chiffrées en transit au moyen de TLS. Le SDK publicitaire peut partager des données avec les partenaires publicitaires de Google. Le fait de cliquer sur une publicité peut vous conduire vers un site web ou une application tiers dont nous ne contrôlons pas les pratiques en matière de confidentialité.
+      </p>
+      <p>
+        Google Play Billing traite les achats. Nous recevons le produit et l’état de l’achat nécessaires pour fournir le droit d’accès à Remove Ads et enregistrons ces éléments localement ; nous ne recevons pas les données complètes de votre carte de paiement ou de vos coordonnées bancaires. Les conditions propres à Google Play et ses pratiques en matière de confidentialité s’appliquent à l’achat.
+      </p>
+      <p class="muted">
+        Si vous achetez Remove Ads, l’Application n’initialise pas le SDK publicitaire lors des lancements ultérieurs. Google Play peut néanmoins traiter les données d’achat et de compte pour gérer ce droit.
+      </p>
+
+      <h3>4. Comment nous utilisons et partageons les informations</h3>
+      <p>
+        Nous utilisons les informations pour fournir les fonctionnalités de l’Application, afficher des publicités, traiter l’achat facultatif, assurer la sécurité, répondre aux demandes et respecter la législation applicable. Nous ne vendons pas vos informations personnelles. Nous partageons des informations limitées avec Google et ses partenaires publicitaires, comme décrit ci-dessus, pour fournir des publicités, et avec Google Play pour traiter les achats. Ces prestataires peuvent traiter les informations conformément à leurs propres politiques de confidentialité.
+      </p>
+
+      <h3>5. Vos choix et vos droits</h3>
+      <ul>
+        <li>Vous pouvez accorder ou révoquer les autorisations de localisation, de notification et les autres autorisations dans les paramètres Android.</li>
+        <li>Lorsque l’UMP l’exige, la page Profil de l’Application propose une entrée « Options de confidentialité des publicités » permettant de modifier ou de retirer le consentement publicitaire.</li>
+        <li>Vous pouvez réinitialiser ou supprimer l’Android advertising ID à l’aide des paramètres publicitaires de votre appareil.</li>
+        <li>Vous pouvez effacer les données locales de l’Application dans les paramètres Android ou désinstaller l’Application.</li>
+        <li>Vous pouvez restaurer l’achat Remove Ads via Google Play.</li>
+        <li>Selon votre lieu de résidence, vous pouvez disposer de droits d’accès, de rectification, d’effacement, de limitation ou d’opposition au traitement, ou de retrait du consentement. Contactez-nous en utilisant les coordonnées ci-dessous. L’Application ne dispose d’aucun système de comptes et nous ne tenons pas de profils utilisateur côté serveur ; nous pouvons donc être dans l’impossibilité de vous identifier dans nos systèmes. Nous répondrons conformément à la loi applicable.</li>
+      </ul>
+
+      <h3>6. Sécurité et conservation</h3>
+      <p>
+        Les données locales de l’Application sont stockées dans un espace de stockage privé de l’application. Les services réseau utilisés par l’Application et ses SDK recourent à des connexions chiffrées, y compris TLS pour le SDK publicitaire. Aucune méthode de stockage ou de transmission n’est totalement sécurisée. Nous conservons les données locales sur votre appareil jusqu’à ce que vous les effaciez ou que vous désinstalliez l’Application ; les fournisseurs tiers conservent les données conformément à leurs propres politiques.
+      </p>
+
+      <h3>7. Confidentialité des enfants</h3>
+      <p>
+        L’Application ne s’adresse pas aux enfants et n’est pas destinée à être utilisée par des enfants de moins de 13 ans (ou par des enfants n’ayant pas atteint l’âge minimum plus élevé exigé par la législation locale). Nous ne collectons pas sciemment d’informations personnelles auprès d’enfants. Si vous pensez qu’un enfant a fourni des informations au moyen de l’Application, contactez-nous et nous prendrons les mesures appropriées. La publicité et les services Google peuvent néanmoins traiter des données comme décrit dans les politiques de Google.
+      </p>
+
+      <h3>8. Utilisateurs internationaux</h3>
+      <p>
+        Google et ses prestataires de services peuvent traiter des informations dans des pays autres que celui où vous résidez. Veuillez consulter la Politique de confidentialité de Google pour obtenir des informations sur le traitement international de ses données. L’Application ne dispose pas de sa propre infrastructure de serveurs internationaux.
+      </p>
+
+      <h3>9. Modifications de la présente politique</h3>
+      <p>
+        Nous pouvons mettre à jour la présente Politique de confidentialité de temps à autre. Nous publierons la version mise à jour ici et modifierons la date d’entrée en vigueur. Lorsque la loi l’exige, nous fournirons un avis supplémentaire. La poursuite de l’utilisation de l’Application après une mise à jour signifie que vous avez lu la politique mise à jour.
+      </p>
+
+      <h3>10. Nous contacter</h3>
+      <p>
+        Développeur : SmartApp_Team<br>
+        E-mail : smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-es-ES" class="lang-section" data-lang="es-ES" lang="es-ES" dir="ltr">
+<h2>Política de privacidad</h2>
+      <p class="meta">LocationShift (移步) · Paquete de la aplicación Android: com.yibu.mocklocation</p>
+      <p class="meta">Fecha de entrada en vigor: 2026/12/26</p>
+      <p>
+        LocationShift (la “Aplicación”) está desarrollada y operada por SmartApp_Team (“nosotros”, “nos” o “nuestro”). Esta Política de privacidad explica cómo tratamos la información cuando usas la Aplicación. No se aplica a los servicios de Google, que se rigen por las políticas de privacidad propias de Google.
+      </p>
+
+      <h3>1. Información almacenada en tu dispositivo</h3>
+      <p>
+        La Aplicación almacena localmente, en un espacio de almacenamiento privado de la app, la siguiente información: lugares guardados y favoritos, la ubicación que hayas seleccionado, el historial local de simulaciones, preferencias como los controles flotantes y la vibración táctil, el derecho de acceso a Remove Ads y contadores de frecuencia de anuncios. No operamos ningún servidor que reciba esta información ni la subimos a nuestros servidores. Permanece en tu dispositivo hasta que borres los datos de la Aplicación o la desinstales. Si activas la copia de seguridad de Android, tu dispositivo o tu proveedor de copias de seguridad puede incluir datos de la aplicación en una copia de seguridad del dispositivo; eso lo controlan tus ajustes de copia de seguridad de Android.
+      </p>
+
+      <h3>2. Ubicación y otros permisos</h3>
+      <p>
+        La Aplicación solicita permiso de ubicación precisa y aproximada para admitir las funciones de ubicación simulada de Android y el flujo de simulación de ubicación. El código propio de la Aplicación no envía la ubicación precisa real de tu dispositivo a servidores operados por nosotros. Android marca las ubicaciones simuladas como “Ubicación simulada”. El SDK de publicidad puede tratar la ubicación aproximada tal como se describe a continuación.
+      </p>
+      <ul>
+        <li>Las notificaciones se usan para mostrar el estado de la simulación en primer plano; no enviamos notificaciones de marketing.</li>
+        <li>Los permisos de servicio en primer plano y de ubicación mantienen una simulación activa mientras está en uso.</li>
+        <li>Google Play Billing se usa únicamente para ofrecer la compra opcional y única de Remove Ads.</li>
+        <li>La Aplicación y los SDK integrados pueden usar el acceso a la red y un advertising ID, como se describe en esta política.</li>
+      </ul>
+
+      <h3>3. Servicios de Google y terceros</h3>
+      <p>
+        La Aplicación utiliza servicios de Google. Cuando usas el mapa o la búsqueda, las solicitudes de mapa, los términos de búsqueda y las coordenadas que introduces o seleccionas pueden enviarse a Google para proporcionar mosaicos de mapa, geocodificación y funcionalidades relacionadas. La Política de privacidad de Google se aplica a esos servicios: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        La Aplicación muestra anuncios a través del Google Mobile Ads SDK (GMA Next-Gen SDK) y utiliza la solución Google User Messaging Platform (UMP) para el consentimiento. Según la información que Google divulga públicamente sobre los datos, el SDK de publicidad recopila y comparte automáticamente la ubicación aproximada (la dirección IP del dispositivo y la ubicación aproximada cuando el usuario lo permite), las interacciones del usuario con los productos, información de diagnóstico (como registros de fallos, tiempo de inicio de la app, tasa de bloqueos y uso de energía) e identificadores de dispositivo o cuenta (como el Android advertising ID, el app set ID y, cuando corresponda, los identificadores asociados a cuentas con sesión iniciada en el dispositivo). Estos tipos de datos se recopilan y comparten con fines de publicidad, análisis y prevención del fraude. Google declara que estos datos se cifran en tránsito mediante TLS. El SDK de publicidad puede compartir datos con los socios publicitarios de Google. Al hacer clic en un anuncio, puedes ser dirigido a un sitio web o una app de terceros cuyas prácticas de privacidad no controlamos.
+      </p>
+      <p>
+        Google Play Billing procesa las compras. Recibimos el producto y el estado de la compra necesarios para proporcionar el derecho de acceso a Remove Ads y los almacenamos localmente; no recibimos los datos completos de tu tarjeta de pago ni tus datos bancarios. Los términos y las prácticas de privacidad propios de Google Play se aplican a la compra.
+      </p>
+      <p class="muted">
+        Si compras Remove Ads, la Aplicación no inicializa el SDK de publicidad en los lanzamientos posteriores. Google Play puede seguir tratando datos de compra y de cuenta para gestionar el derecho.
+      </p>
+
+      <h3>4. Cómo usamos y compartimos la información</h3>
+      <p>
+        Usamos la información para proporcionar funcionalidades de la app, mostrar anuncios, procesar la compra opcional, mantener la seguridad, responder a solicitudes y cumplir la legislación aplicable. No vendemos tu información personal. Compartimos información limitada con Google y sus socios publicitarios, como se describe anteriormente, para mostrar anuncios, y con Google Play para procesar compras. Esos proveedores pueden tratar la información conforme a sus propias políticas de privacidad.
+      </p>
+
+      <h3>5. Tus opciones y derechos</h3>
+      <ul>
+        <li>Puedes conceder o revocar los permisos de ubicación, notificaciones y otros en los ajustes de Android.</li>
+        <li>Cuando UMP lo exija, la página Perfil de la Aplicación ofrece una entrada “Opciones de privacidad de anuncios” para cambiar o retirar el consentimiento publicitario.</li>
+        <li>Puedes restablecer o eliminar el Android advertising ID en los ajustes de anuncios de tu dispositivo.</li>
+        <li>Puedes borrar los datos locales de la Aplicación en los ajustes de Android o desinstalar la Aplicación.</li>
+        <li>Puedes restaurar la compra de Remove Ads a través de Google Play.</li>
+        <li>Según el lugar donde vivas, es posible que tengas derechos de acceso, rectificación, supresión, limitación u oposición al tratamiento, o el derecho a retirar el consentimiento. Ponte en contacto con nosotros utilizando los datos que figuran a continuación. La Aplicación no tiene sistema de cuentas y no mantenemos perfiles de usuario en el servidor, por lo que es posible que no podamos identificarte en nuestros sistemas. Responderemos según lo exija la legislación aplicable.</li>
+      </ul>
+
+      <h3>6. Seguridad y conservación</h3>
+      <p>
+        Los datos locales de la app se almacenan en un espacio de almacenamiento privado de la aplicación. Los servicios de red utilizados por la Aplicación y sus SDK emplean conexiones cifradas, incluido TLS para el SDK de publicidad. Ningún método de almacenamiento o transmisión es completamente seguro. Conservamos los datos locales en tu dispositivo hasta que los borres o desinstales la Aplicación; los proveedores terceros conservan los datos conforme a sus propias políticas.
+      </p>
+
+      <h3>7. Privacidad de los niños</h3>
+      <p>
+        La Aplicación no está dirigida a niños y no está destinada a ser usada por niños menores de 13 años (ni por quienes no hayan alcanzado la edad mínima superior exigida por la legislación local). No recopilamos deliberadamente información personal de niños. Si crees que un niño ha proporcionado información a través de la Aplicación, ponte en contacto con nosotros y adoptaremos las medidas oportunas. La publicidad y los servicios de Google pueden seguir tratando datos como se describe en las políticas de Google.
+      </p>
+
+      <h3>8. Usuarios internacionales</h3>
+      <p>
+        Google y sus proveedores de servicios pueden tratar información en países distintos del país donde resides. Consulta la Política de privacidad de Google para obtener información sobre su tratamiento internacional de datos. La Aplicación no mantiene su propia infraestructura internacional de servidores.
+      </p>
+
+      <h3>9. Cambios en esta política</h3>
+      <p>
+        Podemos actualizar esta Política de privacidad periódicamente. Publicaremos la versión actualizada aquí y cambiaremos la fecha de entrada en vigor. Cuando la ley lo exija, proporcionaremos un aviso adicional. El uso continuado de la Aplicación después de una actualización significa que has leído la política actualizada.
+      </p>
+
+      <h3>10. Contáctanos</h3>
+      <p>
+        Desarrollador: SmartApp_Team<br>
+        Correo electrónico: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-pt-BR" class="lang-section" data-lang="pt-BR" lang="pt-BR" dir="ltr">
+<h2>Política de Privacidade</h2>
+      <p class="meta">LocationShift (移步) · Pacote do app Android: com.yibu.mocklocation</p>
+      <p class="meta">Data de vigência: 2026/12/26</p>
+      <p>
+        O LocationShift (o “App”) é desenvolvido e operado pela SmartApp_Team (“nós”, “nos” ou “nosso”). Esta Política de Privacidade explica como tratamos informações quando você usa o App. Ela não se aplica aos serviços do Google, que são regidos pelas próprias políticas de privacidade do Google.
+      </p>
+
+      <h3>1. Informações armazenadas no seu dispositivo</h3>
+      <p>
+        O App armazena localmente, em armazenamento privado do app, as seguintes informações: locais salvos e favoritos, a localização que você selecionou, o histórico local de simulações, preferências como os controles flutuantes e o retorno tátil, o direito de acesso ao Remove Ads e contadores de frequência de anúncios. Não operamos nenhum servidor que receba essas informações e não as enviamos aos nossos servidores. Elas permanecem no seu dispositivo até que você limpe os dados do App ou desinstale o App. Se você ativar o backup do Android, seu dispositivo ou seu provedor de backup poderá incluir dados do app em um backup do dispositivo; isso é controlado pelas suas configurações de backup do Android.
+      </p>
+
+      <h3>2. Localização e outras permissões</h3>
+      <p>
+        O App solicita permissão de localização precisa e aproximada para oferecer suporte aos recursos de localização simulada do Android e ao fluxo de simulação de localização. O código próprio do App não envia a localização precisa real do seu dispositivo a servidores operados por nós. O Android marca as localizações simuladas como “Localização simulada”. O SDK de publicidade pode processar a localização aproximada conforme descrito abaixo.
+      </p>
+      <ul>
+        <li>As notificações são usadas para exibir o status da simulação em primeiro plano; não enviamos notificações de marketing.</li>
+        <li>As permissões de serviço em primeiro plano e de localização mantêm uma simulação ativa enquanto ela está em uso.</li>
+        <li>O Google Play Billing é usado apenas para oferecer a compra opcional e única do Remove Ads.</li>
+        <li>O App e os SDKs integrados podem usar acesso à rede e um advertising ID, conforme descrito nesta política.</li>
+      </ul>
+
+      <h3>3. Serviços do Google e terceiros</h3>
+      <p>
+        O App usa serviços do Google. Quando você usa o mapa ou a busca, solicitações de mapa, termos de busca e coordenadas que você insere ou seleciona podem ser enviados ao Google para fornecer blocos de mapa, geocodificação e funcionalidades relacionadas. A Política de Privacidade do Google se aplica a esses serviços: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        O App exibe anúncios por meio do Google Mobile Ads SDK (GMA Next-Gen SDK) e usa a solução Google User Messaging Platform (UMP) para o consentimento. De acordo com a divulgação pública de dados do Google, o SDK de publicidade coleta e compartilha automaticamente a localização aproximada (o endereço IP do dispositivo e a localização aproximada quando o usuário permite), as interações do usuário com os produtos, informações de diagnóstico (como registros de falhas, tempo de inicialização do app, taxa de travamentos e uso de energia) e identificadores de dispositivo ou conta (como o Android advertising ID, o app set ID e, quando aplicável, identificadores associados a contas conectadas no dispositivo). Esses tipos de dados são coletados e compartilhados para fins de publicidade, análise e prevenção de fraudes. O Google afirma que esses dados são criptografados em trânsito usando TLS. O SDK de publicidade pode compartilhar dados com parceiros de publicidade do Google. Clicar em um anúncio pode levar você a um site ou app de terceiros cujas práticas de privacidade não controlamos.
+      </p>
+      <p>
+        O Google Play Billing processa compras. Recebemos o produto e o status da compra necessários para fornecer o direito de acesso ao Remove Ads e os armazenamos localmente; não recebemos os dados completos do seu cartão de pagamento nem os seus dados bancários. Os próprios termos e práticas de privacidade do Google Play se aplicam à compra.
+      </p>
+      <p class="muted">
+        Se você comprar o Remove Ads, o App não inicializa o SDK de publicidade nas inicializações subsequentes. O Google Play ainda pode processar dados de compra e de conta para gerenciar o direito.
+      </p>
+
+      <h3>4. Como usamos e compartilhamos informações</h3>
+      <p>
+        Usamos informações para fornecer funcionalidades do app, exibir anúncios, processar a compra opcional, manter a segurança, responder a solicitações e cumprir a legislação aplicável. Não vendemos suas informações pessoais. Compartilhamos informações limitadas com o Google e seus parceiros de publicidade, conforme descrito acima, para exibir anúncios, e com o Google Play para processar compras. Esses provedores podem processar informações de acordo com suas próprias políticas de privacidade.
+      </p>
+
+      <h3>5. Suas escolhas e direitos</h3>
+      <ul>
+        <li>Você pode conceder ou revogar as permissões de localização, notificação e outras nas configurações do Android.</li>
+        <li>Quando o UMP exigir, a página Perfil do App oferece uma entrada “Opções de privacidade de anúncios” para alterar ou retirar o consentimento de publicidade.</li>
+        <li>Você pode redefinir ou excluir o Android advertising ID nas configurações de anúncios do seu dispositivo.</li>
+        <li>Você pode limpar os dados locais do App nas configurações do Android ou desinstalar o App.</li>
+        <li>Você pode restaurar a compra do Remove Ads pelo Google Play.</li>
+        <li>Dependendo de onde você mora, você pode ter direitos de acessar, corrigir, excluir, restringir ou se opor ao processamento, ou de retirar o consentimento. Entre em contato conosco usando os dados abaixo. O App não tem sistema de contas e não mantemos perfis de usuário no servidor, portanto, podemos não conseguir identificar você em nossos sistemas. Responderemos conforme exigido pela legislação aplicável.</li>
+      </ul>
+
+      <h3>6. Segurança e retenção</h3>
+      <p>
+        Os dados locais do app são armazenados em armazenamento privado do app. Os serviços de rede usados pelo App e seus SDKs utilizam conexões criptografadas, incluindo TLS para o SDK de publicidade. Nenhum método de armazenamento ou transmissão é totalmente seguro. Retemos os dados locais no seu dispositivo até que você os limpe ou desinstale o App; provedores terceiros retêm dados de acordo com suas próprias políticas.
+      </p>
+
+      <h3>7. Privacidade de crianças</h3>
+      <p>
+        O App não é direcionado a crianças e não se destina a ser usado por crianças menores de 13 anos (ou por crianças que não tenham atingido a idade mínima mais alta exigida pela legislação local). Não coletamos intencionalmente informações pessoais de crianças. Se você acredita que uma criança forneceu informações por meio do App, entre em contato conosco e tomaremos as medidas apropriadas. A publicidade e os serviços do Google ainda podem processar dados conforme descrito nas políticas do Google.
+      </p>
+
+      <h3>8. Usuários internacionais</h3>
+      <p>
+        O Google e seus prestadores de serviços podem processar informações em países diferentes daquele onde você mora. Consulte a Política de Privacidade do Google para obter informações sobre o processamento internacional de dados. O App não mantém infraestrutura internacional própria de servidores.
+      </p>
+
+      <h3>9. Alterações nesta política</h3>
+      <p>
+        Podemos atualizar esta Política de Privacidade periodicamente. Publicaremos a versão atualizada aqui e alteraremos a data de vigência. Quando exigido por lei, forneceremos um aviso adicional. O uso continuado do App após uma atualização significa que você leu a política atualizada.
+      </p>
+
+      <h3>10. Fale conosco</h3>
+      <p>
+        Desenvolvedor: SmartApp_Team<br>
+        E-mail: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-it-IT" class="lang-section" data-lang="it-IT" lang="it-IT" dir="ltr">
+<h2>Informativa sulla privacy</h2>
+      <p class="meta">LocationShift (移步) · Pacchetto dell’app Android: com.yibu.mocklocation</p>
+      <p class="meta">Data di entrata in vigore: 2026/12/26</p>
+      <p>
+        LocationShift (“l’App”) è sviluppata e gestita da
+        SmartApp_Team (“noi”, “ci” o “nostro”).
+        La presente Informativa sulla privacy spiega come gestiamo le informazioni quando utilizzi l’App.
+        Non si applica ai servizi Google, che sono disciplinati dalle informative sulla privacy di Google.
+      </p>
+
+      <h3>1. Informazioni memorizzate sul tuo dispositivo</h3>
+      <p>
+        L’App memorizza localmente nello spazio di archiviazione privato dell’app le seguenti informazioni: luoghi salvati e
+        preferiti, la posizione selezionata, la cronologia locale delle simulazioni, preferenze come i controlli
+        flottanti e il feedback aptico, il diritto a Remove Ads e i contatori della frequenza degli annunci. Non gestiamo
+        un server che riceve queste informazioni e non le carichiamo sui nostri server. Restano sul tuo dispositivo
+        finché non cancelli i dati dell’App o non disinstalli l’App. Se abiliti il backup di Android,
+        il tuo dispositivo o il fornitore del backup può includere i dati dell’app in un backup del dispositivo; ciò è controllato
+        dalle tue impostazioni di backup di Android.
+      </p>
+
+      <h3>2. Posizione e altre autorizzazioni</h3>
+      <p>
+        L’App richiede l’autorizzazione alla posizione precisa e approssimativa per supportare le funzionalità di
+        posizione simulata di Android e il processo di simulazione della posizione. Il codice dell’App non invia la
+        posizione precisa reale del tuo dispositivo ai server gestiti da noi. Android contrassegna le posizioni simulate
+        come “posizione simulata”. L’SDK pubblicitario può trattare la posizione approssimativa come descritto di seguito.
+      </p>
+      <ul>
+        <li>Le notifiche vengono usate per lo stato della simulazione in primo piano; non inviamo notifiche di marketing.</li>
+        <li>Le autorizzazioni per il servizio in primo piano e per la posizione mantengono in esecuzione una simulazione attiva mentre è in uso.</li>
+        <li>Google Play Billing viene usato solo per offrire l’acquisto facoltativo una tantum Remove Ads.</li>
+        <li>L’App e gli SDK integrati possono usare l’accesso alla rete e un advertising ID come descritto nella presente informativa.</li>
+      </ul>
+
+      <h3>3. Servizi Google e terze parti</h3>
+      <p>
+        L’App utilizza servizi Google. Quando utilizzi la mappa o la ricerca, le richieste relative alla mappa, i termini di ricerca e
+        le coordinate che inserisci o selezioni possono essere inviati a Google per fornire i riquadri della mappa, la geocodifica e
+        funzionalità correlate. A questi servizi si applica l’informativa sulla privacy di Google:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        L’App mostra annunci tramite Google Mobile Ads SDK (GMA Next-Gen SDK) e utilizza Google User Messaging Platform (UMP)
+        per il consenso. Secondo quanto Google divulga pubblicamente sui dati, l’SDK pubblicitario raccoglie e condivide
+        automaticamente la posizione approssimativa (l’indirizzo IP del dispositivo e la posizione a bassa precisione quando
+        l’utente lo consente), le interazioni dell’utente con i prodotti, le informazioni diagnostiche (come i log degli
+        arresti anomali, il tempo di avvio dell’app, il tasso di blocco e il consumo energetico) e gli identificatori del
+        dispositivo o dell’account (come l’Android advertising ID, l’app set ID e, ove applicabile, gli identificatori
+        associati agli account connessi sul dispositivo). Questi tipi di dati vengono raccolti e condivisi per finalità
+        pubblicitarie, di analisi e di prevenzione delle frodi. Google dichiara che questi dati sono crittografati durante
+        la trasmissione con TLS. L’SDK pubblicitario può condividere dati con i partner pubblicitari di Google. Facendo clic
+        su un annuncio, potresti essere indirizzato a un sito web o a un’app di terze parti le cui pratiche in materia di
+        privacy non controlliamo.
+      </p>
+      <p>
+        Google Play Billing elabora gli acquisti. Riceviamo il prodotto e lo stato dell’acquisto necessari per fornire il
+        diritto a Remove Ads e li memorizziamo localmente; non riceviamo i dati completi della tua carta di pagamento o i
+        dati bancari. All’acquisto si applicano i termini e le pratiche in materia di privacy di Google Play.
+      </p>
+      <p class="muted">
+        Se acquisti Remove Ads, l’App non inizializza l’SDK pubblicitario agli avvii successivi.
+        Google Play potrebbe comunque trattare i dati dell’acquisto e dell’account per gestire il diritto.
+      </p>
+
+      <h3>4. Come utilizziamo e condividiamo le informazioni</h3>
+      <p>
+        Utilizziamo le informazioni per fornire le funzionalità dell’app, mostrare annunci, elaborare l’acquisto facoltativo,
+        mantenere la sicurezza, rispondere alle richieste e rispettare la normativa applicabile. Non vendiamo le tue
+        informazioni personali. Condividiamo informazioni limitate con Google e i suoi partner pubblicitari, come descritto
+        sopra, per fornire annunci, e con Google Play per elaborare gli acquisti. Tali fornitori possono trattare le
+        informazioni secondo le proprie informative sulla privacy.
+      </p>
+
+      <h3>5. Le tue scelte e i tuoi diritti</h3>
+      <ul>
+        <li>Puoi concedere o revocare le autorizzazioni per la posizione, le notifiche e altre autorizzazioni nelle impostazioni di Android.</li>
+        <li>Ove richiesto da UMP, la pagina Profilo dell’App fornisce una voce “Opzioni per la privacy degli annunci” per modificare o revocare il consenso pubblicitario.</li>
+        <li>Puoi reimpostare o eliminare l’Android advertising ID usando le impostazioni degli annunci del tuo dispositivo.</li>
+        <li>Puoi cancellare i dati locali dell’App nelle impostazioni di Android o disinstallare l’App.</li>
+        <li>Puoi ripristinare l’acquisto Remove Ads tramite Google Play.</li>
+        <li>A seconda di dove vivi, potresti avere il diritto di accedere ai dati, rettificarli, cancellarli, limitarne il trattamento, opporti al trattamento o revocare il consenso. Contattaci usando i dettagli riportati di seguito. L’App non dispone di un sistema di account e non gestiamo profili utente lato server, quindi potremmo non essere in grado di identificarti nei nostri sistemi. Risponderemo come richiesto dalla legge applicabile.</li>
+      </ul>
+
+      <h3>6. Sicurezza e conservazione</h3>
+      <p>
+        I dati locali dell’app sono memorizzati nello spazio di archiviazione privato dell’app. I servizi di rete utilizzati
+        dall’App e dai suoi SDK usano connessioni crittografate, tra cui TLS per l’SDK pubblicitario. Nessun metodo di
+        archiviazione o trasmissione è completamente sicuro. Conserviamo i dati locali sul tuo dispositivo finché non li
+        cancelli o non disinstalli l’App; i fornitori di terze parti conservano i dati secondo le proprie politiche.
+      </p>
+
+      <h3>7. Privacy dei bambini</h3>
+      <p>
+        L’App non è destinata ai bambini e non è pensata per l’uso da parte di bambini di età inferiore a 13 anni (o all’età
+        minima più elevata richiesta dalla legge locale). Non raccogliamo consapevolmente informazioni personali da bambini.
+        Se ritieni che un bambino abbia fornito informazioni tramite l’App, contattaci e adotteremo le misure appropriate. La
+        pubblicità e i servizi Google possono comunque trattare dati come descritto nelle politiche di Google.
+      </p>
+
+      <h3>8. Utenti internazionali</h3>
+      <p>
+        Google e i suoi fornitori di servizi possono trattare informazioni in paesi diversi da quello in cui vivi. Consulta
+        l’informativa sulla privacy di Google per informazioni sul trattamento internazionale dei dati. L’App non mantiene
+        una propria infrastruttura internazionale di server.
+      </p>
+
+      <h3>9. Modifiche alla presente informativa</h3>
+      <p>
+        Potremmo aggiornare la presente Informativa sulla privacy di tanto in tanto. Pubblicheremo qui la versione aggiornata
+        e modificheremo la data di entrata in vigore. Ove richiesto dalla legge, forniremo un avviso aggiuntivo. L’uso
+        continuato dell’App dopo un aggiornamento implica che hai letto l’informativa aggiornata.
+      </p>
+
+      <h3>10. Contattaci</h3>
+      <p>
+        Sviluppatore: SmartApp_Team<br>
+        E-mail: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-ru-RU" class="lang-section" data-lang="ru-RU" lang="ru-RU" dir="ltr">
+<h2>Политика конфиденциальности</h2>
+      <p class="meta">LocationShift (移步) · пакет приложения для Android: com.yibu.mocklocation</p>
+      <p class="meta">Дата вступления в силу: 2026/12/26</p>
+      <p>
+        LocationShift («Приложение») разрабатывается и управляется
+        SmartApp_Team («мы», «нас» или «наш»).
+        Настоящая Политика конфиденциальности объясняет, как мы обрабатываем информацию при использовании вами Приложения.
+        Она не распространяется на сервисы Google, которые регулируются собственными политиками конфиденциальности Google.
+      </p>
+
+      <h3>1. Информация, хранящаяся на вашем устройстве</h3>
+      <p>
+        Приложение локально хранит в приватном хранилище приложения следующие данные: сохранённые места и
+        избранное, выбранное местоположение, локальную историю имитаций, настройки, такие как плавающие
+        элементы управления и тактильная обратная связь, право на Remove Ads и счётчики частоты рекламы. Мы не управляем
+        сервером, который получает эту информацию, и не загружаем её на наши серверы. Она остаётся на
+        вашем устройстве, пока вы не очистите данные Приложения или не удалите Приложение. Если вы включите
+        резервное копирование Android, ваше устройство или поставщик резервного копирования может включить данные приложения в
+        резервную копию устройства; это контролируется вашими настройками резервного копирования Android.
+      </p>
+
+      <h3>2. Местоположение и другие разрешения</h3>
+      <p>
+        Приложение запрашивает разрешение на доступ к точному и приблизительному местоположению для поддержки
+        функций имитации местоположения в Android и процесса имитации местоположения. Собственный код
+        Приложения не передаёт реальное точное местоположение вашего устройства на управляемые нами серверы.
+        Android помечает имитируемые местоположения как «имитация местоположения». Рекламный SDK может
+        обрабатывать приблизительное местоположение, как описано ниже.
+      </p>
+      <ul>
+        <li>Уведомления используются для отображения состояния имитации, выполняющейся на переднем плане; мы не отправляем маркетинговые уведомления.</li>
+        <li>Разрешения на службу переднего плана и на местоположение поддерживают работу активной имитации во время её использования.</li>
+        <li>Google Play Billing используется только для предложения необязательной разовой покупки Remove Ads.</li>
+        <li>Приложение и встроенные SDK могут использовать доступ к сети и advertising ID, как описано в настоящей политике.</li>
+      </ul>
+
+      <h3>3. Сервисы Google и третьи стороны</h3>
+      <p>
+        Приложение использует сервисы Google. При использовании карты или поиска запросы к карте, поисковые запросы и
+        введённые или выбранные вами координаты могут передаваться в Google для предоставления тайлов карты, геокодирования
+        и связанных функций. К этим сервисам применяется Политика конфиденциальности Google:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Приложение показывает рекламу через Google Mobile Ads SDK (GMA Next-Gen SDK) и использует Google User Messaging Platform (UMP) для получения согласия. Согласно публичной информации Google о раскрытии данных, рекламный SDK
+        автоматически собирает и передаёт приблизительное местоположение (IP-адрес устройства и местоположение
+        с низкой точностью, когда пользователь это разрешает), взаимодействия пользователя с продуктами, диагностическую
+        информацию (например, журналы сбоев, время запуска приложения, частоту зависаний и энергопотребление), а также
+        идентификаторы устройства или аккаунта (например, Android advertising ID, app set ID и, где применимо,
+        идентификаторы, связанные с аккаунтами, в которые выполнен вход на устройстве). Эти типы данных собираются и
+        передаются для рекламы, аналитики и предотвращения мошенничества. Google заявляет, что эти данные шифруются при
+        передаче с использованием TLS. Рекламный SDK может передавать данные рекламным партнёрам Google. Нажатие на рекламу
+        может привести вас на сторонний сайт или в стороннее приложение, практики конфиденциальности которых мы не контролируем.
+      </p>
+      <p>
+        Google Play Billing обрабатывает покупки. Мы получаем сведения о продукте и статусе покупки, необходимые для
+        предоставления права на Remove Ads, и храним их локально; мы не получаем полные данные вашей платёжной карты или
+        банковские реквизиты. К покупке применяются собственные условия и практики конфиденциальности Google Play.
+      </p>
+      <p class="muted">
+        Если вы покупаете Remove Ads, Приложение не инициализирует рекламный SDK при последующих запусках.
+        Google Play может по-прежнему обрабатывать данные о покупке и аккаунте для управления правом.
+      </p>
+
+      <h3>4. Как мы используем и передаём информацию</h3>
+      <p>
+        Мы используем информацию для обеспечения работы функций приложения, показа рекламы, обработки необязательной
+        покупки, поддержания безопасности, ответа на запросы и соблюдения применимого законодательства. Мы не продаём ваши
+        персональные данные. Мы передаём ограниченную информацию Google и его рекламным партнёрам, как описано выше, для
+        показа рекламы, а также Google Play для обработки покупок. Эти поставщики могут обрабатывать информацию в
+        соответствии со своими политиками конфиденциальности.
+      </p>
+
+      <h3>5. Ваши возможности и права</h3>
+      <ul>
+        <li>Вы можете предоставить или отозвать разрешения на местоположение, уведомления и другие разрешения в настройках Android.</li>
+        <li>Если этого требует UMP, страница «Профиль» в Приложении содержит пункт «Настройки конфиденциальности рекламы» для изменения или отзыва согласия на рекламу.</li>
+        <li>Вы можете сбросить или удалить Android advertising ID в настройках рекламы вашего устройства.</li>
+        <li>Вы можете очистить локальные данные Приложения в настройках Android или удалить Приложение.</li>
+        <li>Вы можете восстановить покупку Remove Ads через Google Play.</li>
+        <li>В зависимости от того, где вы живёте, у вас могут быть права на доступ к данным, их исправление, удаление, ограничение обработки или возражение против обработки, а также на отзыв согласия. Свяжитесь с нами, используя указанные ниже контактные данные. В Приложении нет системы аккаунтов, и мы не ведём серверные профили пользователей, поэтому можем не иметь возможности идентифицировать вас в наших системах. Мы ответим в порядке, предусмотренном применимым законодательством.</li>
+      </ul>
+
+      <h3>6. Безопасность и хранение</h3>
+      <p>
+        Локальные данные приложения хранятся в приватном хранилище приложения. Сетевые сервисы, задействованные
+        Приложением и его SDK, используют зашифрованные соединения, включая TLS для рекламного SDK. Ни один способ
+        хранения или передачи не является полностью безопасным. Мы храним локальные данные на вашем устройстве, пока вы
+        их не очистите или не удалите Приложение; сторонние поставщики хранят данные в соответствии со своими политиками.
+      </p>
+
+      <h3>7. Конфиденциальность детей</h3>
+      <p>
+        Приложение не предназначено для детей и не рассчитано на использование детьми младше 13 лет (или более высокого
+        минимального возраста, установленного местным законодательством). Мы сознательно не собираем персональные данные
+        детей. Если вы считаете, что ребёнок передал информацию через Приложение, свяжитесь с нами, и мы примем
+        соответствующие меры. Реклама и сервисы Google могут при этом обрабатывать данные, как описано в политиках Google.
+      </p>
+
+      <h3>8. Пользователи из других стран</h3>
+      <p>
+        Google и его поставщики услуг могут обрабатывать информацию в странах, отличных от страны вашего проживания.
+        Ознакомьтесь с Политикой конфиденциальности Google, чтобы получить информацию о международной обработке данных.
+        Приложение не поддерживает собственную международную серверную инфраструктуру.
+      </p>
+
+      <h3>9. Изменения в настоящей политике</h3>
+      <p>
+        Мы можем время от времени обновлять настоящую Политику конфиденциальности. Мы опубликуем обновлённую версию здесь и
+        изменим дату вступления в силу. Если это требуется по закону, мы предоставим дополнительное уведомление. Продолжение
+        использования Приложения после обновления означает, что вы прочитали обновлённую политику.
+      </p>
+
+      <h3>10. Свяжитесь с нами</h3>
+      <p>
+        Разработчик: SmartApp_Team<br>
+        Электронная почта: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-ar" class="lang-section" data-lang="ar" lang="ar" dir="rtl">
+<h2>سياسة الخصوصية</h2>
+      <p class="meta">LocationShift (移步) · حزمة تطبيق Android: com.yibu.mocklocation</p>
+      <p class="meta">تاريخ السريان: 2026/12/26</p>
+      <p>
+        يُطوَّر LocationShift (المشار إليه فيما يلي بـ“التطبيق”) ويُشغَّل بواسطة
+        SmartApp_Team (“نحن” أو “لنا” أو “خاصتنا”).
+        توضح سياسة الخصوصية هذه كيفية تعاملنا مع المعلومات عند استخدامك للتطبيق.
+        ولا تنطبق على خدمات Google، التي تخضع لسياسات الخصوصية الخاصة بـ Google.
+      </p>
+
+      <h3>1. المعلومات المخزّنة على جهازك</h3>
+      <p>
+        يخزّن التطبيق المعلومات التالية محليًا في مساحة تخزين خاصة بالتطبيق: الأماكن المحفوظة والمفضلة،
+        والموقع الذي اخترته، وسجل المحاكاة المحلي، والتفضيلات مثل عناصر التحكم العائمة والاهتزاز،
+        واستحقاق Remove Ads، وعدادات وتيرة الإعلانات. لا نشغّل خادمًا يستقبل هذه المعلومات، ولا نرفعها
+        إلى خوادمنا. وتبقى هذه المعلومات على جهازك إلى أن تمسح بيانات التطبيق أو تلغي تثبيته.
+        وإذا فعّلت النسخ الاحتياطي في Android، فقد يُضمّن جهازك أو مزوّد النسخ الاحتياطي بيانات التطبيق
+        في نسخة احتياطية للجهاز؛ ويخضع ذلك لإعدادات النسخ الاحتياطي في Android.
+      </p>
+
+      <h3>2. الموقع والأذونات الأخرى</h3>
+      <p>
+        يطلب التطبيق إذن الموقع الدقيق والتقريبي لدعم ميزات الموقع الوهمي في Android وسير عمل محاكاة الموقع.
+        ولا يرسل الكود الخاص بالتطبيق الموقع الحقيقي الدقيق لجهازك إلى خوادم نشغّلها.
+        ويصنّف Android المواقع المحاكاة بوصفها مواقع وهمية. وقد تعالج SDK الإعلانات الموقع التقريبي كما هو
+        موضّح أدناه.
+      </p>
+      <ul>
+        <li>تُستخدم الإشعارات لعرض حالة المحاكاة في المقدمة؛ ولا نرسل إشعارات تسويقية.</li>
+        <li>تُبقي أذونات خدمة المقدمة والموقع المحاكاة النشطة قيد التشغيل ما دامت قيد الاستخدام.</li>
+        <li>لا يُستخدم Google Play Billing إلا لتقديم شراء Remove Ads الاختياري لمرة واحدة.</li>
+        <li>قد يستخدم التطبيق وحِزم SDK المدمجة الوصول إلى الشبكة واستخدام advertising ID وفقًا لما هو موضّح في هذه السياسة.</li>
+      </ul>
+
+      <h3>3. خدمات Google والأطراف الثالثة</h3>
+      <p>
+        يستخدم التطبيق خدمات Google. وعند استخدامك الخريطة أو البحث، قد تُرسل طلبات الخريطة ومصطلحات البحث
+        والإحداثيات التي تدخلها أو تختارها إلى Google لتوفير بلاطات الخرائط والترميز الجغرافي والوظائف ذات الصلة.
+        وتسري سياسة الخصوصية الخاصة بـ Google على تلك الخدمات:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        يعرض التطبيق الإعلانات عبر Google Mobile Ads SDK (GMA Next-Gen SDK) ويستخدم Google User Messaging Platform (UMP)
+        للحصول على الموافقة. ووفقًا لإفصاح البيانات العلني الصادر عن Google، تجمع SDK الإعلانات وتشارك تلقائيًا
+        الموقع التقريبي (عنوان IP الخاص بالجهاز، والموقع الجغرافي التقريبي عندما يسمح المستخدم بذلك)، وتفاعلات
+        المستخدم مع المنتج، ومعلومات التشخيص (مثل سجلات الأعطال ووقت إطلاق التطبيق ومعدل التعليق واستهلاك الطاقة)،
+        ومعرّفات الجهاز أو الحساب (مثل Android advertising ID وapp set ID، وعند الاقتضاء، المعرّفات المرتبطة
+        بالحسابات المسجّل الدخول إليها على الجهاز). وتُجمع هذه الأنواع من البيانات وتُشارك لأغراض الإعلانات
+        والتحليلات ومنع الاحتيال. وتذكر Google أن هذه البيانات مشفّرة أثناء النقل باستخدام TLS. وقد تشارك
+        SDK الإعلانات البيانات مع شركاء Google في الإعلانات. وقد يؤدي النقر على أحد الإعلانات إلى انتقالك إلى
+        موقع إلكتروني أو تطبيق تابع لطرف ثالث لا نتحكم في ممارساته المتعلقة بالخصوصية.
+      </p>
+      <p>
+        يعالج Google Play Billing عمليات الشراء. ونتلقى المنتج وحالة الشراء اللازمين لتوفير استحقاق
+        Remove Ads ونخزّنهما محليًا؛ ولا نتلقى بيانات بطاقة الدفع أو الحساب المصرفي كاملة. وتسري على عملية الشراء
+        شروط Google Play وممارسات الخصوصية الخاصة بها.
+      </p>
+      <p class="muted">
+        إذا اشتريت Remove Ads، فلا يهيّئ التطبيق SDK الإعلانات عند عمليات التشغيل اللاحقة.
+        وقد تستمر Google Play في معالجة بيانات الشراء والحساب لإدارة الاستحقاق.
+      </p>
+
+      <h3>4. كيفية استخدامنا للمعلومات ومشاركتها</h3>
+      <p>
+        نستخدم المعلومات لتقديم وظائف التطبيق، وعرض الإعلانات، ومعالجة الشراء الاختياري، والحفاظ على الأمان،
+        والاستجابة للطلبات، والامتثال للقانون المعمول به. ولا نبيع معلوماتك الشخصية. ونشارك معلومات محدودة مع
+        Google وشركائها في الإعلانات كما هو موضّح أعلاه لتوفير الإعلانات، ومع Google Play لمعالجة عمليات الشراء.
+        وقد يعالج هؤلاء المزوّدون المعلومات وفقًا لسياسات الخصوصية الخاصة بهم.
+      </p>
+
+      <h3>5. خياراتك وحقوقك</h3>
+      <ul>
+        <li>يمكنك منح أذونات الموقع والإشعارات وغيرها أو سحبها من إعدادات Android.</li>
+        <li>حيثما يتطلب UMP ذلك، توفّر صفحة الملف الشخصي في التطبيق مدخلًا بعنوان خيارات خصوصية الإعلانات
+          لتغيير الموافقة على الإعلانات أو سحبها.</li>
+        <li>يمكنك إعادة تعيين Android advertising ID أو حذفه باستخدام إعدادات الإعلانات على جهازك.</li>
+        <li>يمكنك مسح البيانات المحلية للتطبيق من إعدادات Android أو إلغاء تثبيت التطبيق.</li>
+        <li>يمكنك استعادة عملية شراء Remove Ads من خلال Google Play.</li>
+        <li>حسب مكان إقامتك، قد تكون لك حقوق في الوصول إلى البيانات أو تصحيحها أو حذفها أو تقييد معالجتها
+          أو الاعتراض على معالجتها، أو في سحب الموافقة. تواصل معنا باستخدام التفاصيل الواردة أدناه. لا يحتوي
+          التطبيق على نظام حسابات، ولا نحتفظ بملفات تعريف للمستخدمين على جانب الخادم، لذلك قد لا نتمكن من
+          التعرف عليك في أنظمتنا. وسنستجيب وفقًا لما يقتضيه القانون المعمول به.</li>
+      </ul>
+
+      <h3>6. الأمان والاحتفاظ</h3>
+      <p>
+        تُخزَّن بيانات التطبيق المحلية في مساحة تخزين خاصة بالتطبيق. وتستخدم خدمات الشبكة التي يعتمد عليها التطبيق
+        وحِزم SDK الخاصة به اتصالات مشفّرة، بما في ذلك استخدام TLS في SDK الإعلانات. ولا توجد طريقة للتخزين أو
+        النقل آمنة تمامًا. ونحتفظ بالبيانات المحلية على جهازك إلى أن تمسحها أو تلغي تثبيت التطبيق؛ ويحتفظ
+        المزوّدون من الأطراف الثالثة بالبيانات وفقًا لسياساتهم الخاصة.
+      </p>
+
+      <h3>7. خصوصية الأطفال</h3>
+      <p>
+        التطبيق ليس موجّهًا إلى الأطفال وليس مخصصًا لاستخدام الأطفال دون سن 13 عامًا (أو الحد الأدنى الأعلى للسن
+        الذي يفرضه قانونك المحلي). ولا نجمع معلومات شخصية من الأطفال عن علم. وإذا كنت تعتقد أن طفلًا قدّم معلومات
+        من خلال التطبيق، فتواصل معنا وسنتخذ الخطوات المناسبة. وقد تستمر الإعلانات وخدمات Google في معالجة البيانات
+        على النحو الموضّح في سياسات Google.
+      </p>
+
+      <h3>8. المستخدمون الدوليون</h3>
+      <p>
+        قد تعالج Google ومزوّدو خدماتها المعلومات في بلدان أخرى غير البلد الذي تقيم فيه.
+        يُرجى مراجعة سياسة الخصوصية الخاصة بـ Google للحصول على معلومات حول معالجتها الدولية للبيانات.
+        ولا يحتفظ التطبيق ببنية تحتية خاصة به للخوادم الدولية.
+      </p>
+
+      <h3>9. التغييرات على هذه السياسة</h3>
+      <p>
+        قد نحدّث سياسة الخصوصية هذه من وقت لآخر. وسننشر النسخة المحدّثة هنا ونغيّر تاريخ السريان.
+        وحيثما يقتضي القانون ذلك، سنقدّم إشعارًا إضافيًا. ويعني استمرارك في استخدام التطبيق بعد التحديث أنك
+        قد قرأت السياسة المحدّثة.
+      </p>
+
+      <h3>10. اتصل بنا</h3>
+      <p>
+        المطوّر: SmartApp_Team<br>
+        البريد الإلكتروني: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-hi-IN" class="lang-section" data-lang="hi-IN" lang="hi-IN" dir="ltr">
+<h2>गोपनीयता नीति</h2>
+      <p class="meta">LocationShift (移步) · Android ऐप पैकेज: com.yibu.mocklocation</p>
+      <p class="meta">प्रभावी तिथि: 2026/12/26</p>
+      <p>
+        LocationShift (इसके बाद “ऐप”) को SmartApp_Team (“हम”, “हमें” या “हमारा”) द्वारा विकसित और
+        संचालित किया जाता है।
+        यह गोपनीयता नीति बताती है कि जब आप ऐप का उपयोग करते हैं तो हम जानकारी को कैसे संभालते हैं।
+        यह Google सेवाओं पर लागू नहीं होती, जो Google की अपनी गोपनीयता नीतियों द्वारा शासित होती हैं।
+      </p>
+
+      <h3>1. आपके डिवाइस पर संग्रहीत जानकारी</h3>
+      <p>
+        ऐप निम्नलिखित जानकारी को ऐप-निजी स्टोरेज में स्थानीय रूप से संग्रहीत करता है: सहेजे गए स्थान और
+        पसंदीदा, आपका चयनित स्थान, स्थानीय सिमुलेशन इतिहास, फ़्लोटिंग नियंत्रण और हैप्टिक्स जैसी
+        प्राथमिकताएँ, Remove Ads की पात्रता, और विज्ञापन-आवृत्ति काउंटर। हम ऐसा कोई सर्वर नहीं चलाते
+        जो यह जानकारी प्राप्त करता हो, और हम इसे अपने सर्वर पर अपलोड नहीं करते। यह आपके डिवाइस पर
+        तब तक रहती है जब तक आप ऐप का डेटा साफ़ नहीं करते या ऐप को अनइंस्टॉल नहीं करते। यदि आप
+        Android बैकअप सक्षम करते हैं, तो आपका डिवाइस या बैकअप प्रदाता डिवाइस बैकअप में ऐप डेटा
+        शामिल कर सकता है; यह आपकी Android बैकअप सेटिंग्स द्वारा नियंत्रित होता है।
+      </p>
+
+      <h3>2. लोकेशन और अन्य अनुमतियाँ</h3>
+      <p>
+        ऐप Android की मॉक लोकेशन सुविधाओं और लोकेशन-सिमुलेशन प्रक्रिया का समर्थन करने के लिए
+        सटीक और अनुमानित लोकेशन की अनुमति माँगता है। ऐप का अपना कोड आपके डिवाइस की वास्तविक
+        सटीक लोकेशन हमारे द्वारा संचालित सर्वर पर नहीं भेजता। Android सिम्युलेटेड लोकेशन को
+        मॉक लोकेशन के रूप में लेबल करता है। विज्ञापन SDK नीचे वर्णित अनुसार अनुमानित लोकेशन को
+        प्रोसेस कर सकता है।
+      </p>
+      <ul>
+        <li>सूचनाओं का उपयोग फ़ोरग्राउंड सिमुलेशन स्थिति के लिए किया जाता है; हम विपणन सूचनाएँ नहीं भेजते।</li>
+        <li>फ़ोरग्राउंड सेवा और लोकेशन अनुमतियाँ सक्रिय सिमुलेशन को उसके उपयोग के दौरान चालू रखती हैं।</li>
+        <li>Google Play Billing का उपयोग केवल वैकल्पिक, एक बार की Remove Ads खरीद प्रदान करने के लिए किया जाता है।</li>
+        <li>ऐप और एकीकृत SDK इस नीति में वर्णित अनुसार नेटवर्क एक्सेस और एक advertising ID का उपयोग कर सकते हैं।</li>
+      </ul>
+
+      <h3>3. Google सेवाएँ और तृतीय पक्ष</h3>
+      <p>
+        ऐप Google सेवाओं का उपयोग करता है। जब आप मैप या खोज का उपयोग करते हैं, तो मैप अनुरोध,
+        खोज शब्द और आपके द्वारा दर्ज या चयनित निर्देशांक मैप टाइल, जियोकोडिंग और संबंधित
+        कार्यक्षमता प्रदान करने के लिए Google को भेजे जा सकते हैं। Google की गोपनीयता नीति उन
+        सेवाओं पर लागू होती है:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        ऐप Google Mobile Ads SDK (GMA Next-Gen SDK) के माध्यम से विज्ञापन दिखाता है और सहमति के लिए
+        Google User Messaging Platform (UMP) का उपयोग करता है। Google के सार्वजनिक डेटा प्रकटीकरण
+        के अनुसार, विज्ञापन SDK स्वतः ही अनुमानित लोकेशन (डिवाइस का IP पता, और उपयोगकर्ता की अनुमति
+        होने पर मोटा लोकेशन), उपयोगकर्ता-उत्पाद इंटरैक्शन, नैदानिक जानकारी (जैसे क्रैश लॉग, ऐप लॉन्च
+        समय, हैंग दर और ऊर्जा उपयोग) और डिवाइस या खाता पहचानकर्ता (जैसे Android advertising ID,
+        app set ID और, जहाँ लागू हो, डिवाइस पर साइन-इन खातों से जुड़े पहचानकर्ता) एकत्र और साझा
+        करता है। ये डेटा प्रकार विज्ञापन, विश्लेषण और धोखाधड़ी-रोकथाम के उद्देश्यों के लिए एकत्र और
+        साझा किए जाते हैं। Google बताता है कि यह डेटा TLS का उपयोग करके पारगमन में एन्क्रिप्ट
+        किया जाता है। विज्ञापन SDK Google के विज्ञापन भागीदारों के साथ डेटा साझा कर सकता है।
+        किसी विज्ञापन पर क्लिक करने से आप किसी ऐसी तृतीय-पक्ष वेबसाइट या ऐप पर पहुँच सकते हैं
+        जिसकी गोपनीयता प्रथाएँ हमारे नियंत्रण में नहीं हैं।
+      </p>
+      <p>
+        Google Play Billing खरीद को प्रोसेस करता है। Remove Ads की पात्रता प्रदान करने के लिए
+        आवश्यक उत्पाद और खरीद स्थिति हमें प्राप्त होती है और हम उसे स्थानीय रूप से संग्रहीत करते
+        हैं; हम आपके पूर्ण भुगतान कार्ड या बैंक विवरण प्राप्त नहीं करते। खरीद पर Google Play की
+        अपनी शर्तें और गोपनीयता प्रथाएँ लागू होती हैं।
+      </p>
+      <p class="muted">
+        यदि आप Remove Ads खरीदते हैं, तो ऐप आगे के लॉन्च पर विज्ञापन SDK को प्रारंभ नहीं करता।
+        Google Play पात्रता प्रबंधित करने के लिए खरीद और खाता डेटा को फिर भी प्रोसेस कर सकता है।
+      </p>
+
+      <h3>4. हम जानकारी का उपयोग और साझा कैसे करते हैं</h3>
+      <p>
+        हम जानकारी का उपयोग ऐप कार्यक्षमता प्रदान करने, विज्ञापन दिखाने, वैकल्पिक खरीद को प्रोसेस
+        करने, सुरक्षा बनाए रखने, अनुरोधों का उत्तर देने और लागू कानून का पालन करने के लिए करते हैं।
+        हम आपकी व्यक्तिगत जानकारी नहीं बेचते। ऊपर वर्णित अनुसार विज्ञापन प्रदान करने के लिए हम Google
+        और उसके विज्ञापन भागीदारों के साथ, तथा खरीदारियों को प्रोसेस करने के लिए Google Play के साथ
+        सीमित जानकारी साझा करते हैं। वे प्रदाता अपनी स्वयं की गोपनीयता नीतियों के अंतर्गत जानकारी
+        प्रोसेस कर सकते हैं।
+      </p>
+
+      <h3>5. आपके विकल्प और अधिकार</h3>
+      <ul>
+        <li>आप Android सेटिंग्स में लोकेशन, सूचना और अन्य अनुमतियाँ दे या वापस ले सकते हैं।</li>
+        <li>जहाँ UMP इसकी आवश्यकता होती है, वहाँ ऐप का प्रोफ़ाइल पृष्ठ विज्ञापन सहमति बदलने या वापस लेने के
+          लिए विज्ञापन निजता विकल्प नामक एक प्रविष्टि प्रदान करता है।</li>
+        <li>आप अपने डिवाइस की विज्ञापन सेटिंग्स का उपयोग करके Android advertising ID को रीसेट या हटा सकते हैं।</li>
+        <li>आप Android सेटिंग्स में ऐप का स्थानीय डेटा साफ़ कर सकते हैं या ऐप को अनइंस्टॉल कर सकते हैं।</li>
+        <li>आप Google Play के माध्यम से Remove Ads खरीद को पुनर्स्थापित कर सकते हैं।</li>
+        <li>आप जहाँ रहते हैं, उसके आधार पर आपको डेटा तक पहुँचने, उसे सुधारने, हटाने, प्रोसेसिंग को प्रतिबंधित
+          करने या उसका विरोध करने, या सहमति वापस लेने के अधिकार हो सकते हैं। नीचे दिए गए विवरण का उपयोग
+          करके हमसे संपर्क करें। ऐप में कोई खाता प्रणाली नहीं है, और हम सर्वर-साइड उपयोगकर्ता प्रोफ़ाइल नहीं
+          रखते, इसलिए हम अपनी प्रणालियों में आपकी पहचान नहीं कर पा सकते हैं। हम लागू कानून के अनुसार उत्तर
+          देंगे।</li>
+      </ul>
+
+      <h3>6. सुरक्षा और प्रतिधारण</h3>
+      <p>
+        स्थानीय ऐप डेटा ऐप-निजी स्टोरेज में संग्रहीत होता है। ऐप और उसके SDK द्वारा उपयोग की जाने
+        वाली नेटवर्क सेवाएँ एन्क्रिप्टेड कनेक्शन का उपयोग करती हैं, जिसमें विज्ञापन SDK के लिए TLS
+        शामिल है। संग्रहण या पारगमन की कोई भी विधि पूर्णतः सुरक्षित नहीं है। हम स्थानीय डेटा को
+        आपके डिवाइस पर तब तक रखते हैं जब तक आप उसे साफ़ नहीं करते या ऐप को अनइंस्टॉल नहीं करते;
+        तृतीय-पक्ष प्रदाता डेटा को अपनी नीतियों के अनुसार सुरक्षित रखते हैं।
+      </p>
+
+      <h3>7. बच्चों की गोपनीयता</h3>
+      <p>
+        ऐप बच्चों के लिए निर्देशित नहीं है और 13 वर्ष से कम आयु के बच्चों (या आपके स्थानीय कानून द्वारा
+        आवश्यक अधिक न्यूनतम आयु) के उपयोग के लिए अभिप्रेत नहीं है। हम जानबूझकर बच्चों से व्यक्तिगत
+        जानकारी एकत्र नहीं करते। यदि आपको लगता है कि किसी बच्चे ने ऐप के माध्यम से जानकारी प्रदान
+        की है, तो हमसे संपर्क करें और हम उचित कदम उठाएँगे। विज्ञापन और Google सेवाएँ Google की
+        नीतियों में वर्णित अनुसार डेटा को फिर भी प्रोसेस कर सकती हैं।
+      </p>
+
+      <h3>8. अंतरराष्ट्रीय उपयोगकर्ता</h3>
+      <p>
+        Google और उसके सेवा प्रदाता आपके निवास देश के अलावा अन्य देशों में जानकारी प्रोसेस कर सकते हैं।
+        इसकी अंतरराष्ट्रीय डेटा प्रोसेसिंग के बारे में जानकारी के लिए कृपया Google की गोपनीयता नीति देखें।
+        ऐप अपनी स्वयं की अंतरराष्ट्रीय सर्वर अवसंरचना नहीं बनाए रखता।
+      </p>
+
+      <h3>9. इस नीति में परिवर्तन</h3>
+      <p>
+        हम समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। हम अद्यतन संस्करण यहाँ पोस्ट करेंगे और
+        प्रभावी तिथि बदलेंगे। जहाँ कानून द्वारा आवश्यक हो, हम अतिरिक्त सूचना प्रदान करेंगे। अपडेट के
+        बाद ऐप का उपयोग जारी रखने का अर्थ है कि आपने अद्यतन नीति पढ़ ली है।
+      </p>
+
+      <h3>10. हमसे संपर्क करें</h3>
+      <p>
+        डेवलपर: SmartApp_Team<br>
+        ईमेल: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-id-ID" class="lang-section" data-lang="id-ID" lang="id-ID" dir="ltr">
+<h2>Kebijakan Privasi</h2>
+      <p class="meta">LocationShift (移步) · Paket aplikasi Android: com.yibu.mocklocation</p>
+      <p class="meta">Tanggal berlaku: 2026/12/26</p>
+      <p>
+        LocationShift (selanjutnya disebut “Aplikasi”) dikembangkan dan dioperasikan oleh
+        SmartApp_Team (“kami”).
+        Kebijakan Privasi ini menjelaskan bagaimana kami menangani informasi saat Anda menggunakan Aplikasi.
+        Kebijakan ini tidak berlaku untuk layanan Google, yang diatur oleh kebijakan privasi Google sendiri.
+      </p>
+
+      <h3>1. Informasi yang disimpan di perangkat Anda</h3>
+      <p>
+        Aplikasi menyimpan informasi berikut secara lokal di penyimpanan khusus aplikasi: tempat tersimpan dan
+        favorit, lokasi yang Anda pilih, riwayat simulasi lokal, preferensi seperti kontrol
+        melayang dan haptik, hak Remove Ads, serta penghitung frekuensi iklan. Kami tidak mengoperasikan
+        server yang menerima informasi ini, dan kami tidak mengunggahnya ke server kami. Informasi ini tetap berada di
+        perangkat Anda sampai Anda menghapus data Aplikasi atau menghapus instalasi Aplikasi. Jika Anda mengaktifkan cadangan Android,
+        perangkat Anda atau penyedia cadangan dapat menyertakan data aplikasi dalam cadangan perangkat; hal ini dikendalikan oleh
+        pengaturan cadangan Android Anda.
+      </p>
+
+      <h3>2. Lokasi dan izin lainnya</h3>
+      <p>
+        Aplikasi meminta izin lokasi presisi dan perkiraan untuk mendukung fitur lokasi palsu
+        Android dan alur simulasi lokasi. Kode Aplikasi sendiri tidak mengirim lokasi presisi asli
+        perangkat Anda ke server yang kami operasikan. Android menandai lokasi simulasi sebagai lokasi
+        palsu. SDK iklan dapat memproses lokasi perkiraan seperti dijelaskan di bawah.
+      </p>
+      <ul>
+        <li>Notifikasi digunakan untuk status simulasi latar depan; kami tidak mengirim notifikasi pemasaran.</li>
+        <li>Izin layanan latar depan dan lokasi menjaga simulasi yang aktif tetap berjalan selama simulasi digunakan.</li>
+        <li>Google Play Billing hanya digunakan untuk menawarkan pembelian Remove Ads sekali bayar yang bersifat opsional.</li>
+        <li>Aplikasi dan SDK yang terintegrasi dapat menggunakan akses jaringan dan advertising ID seperti dijelaskan dalam kebijakan ini.</li>
+      </ul>
+
+      <h3>3. Layanan Google dan pihak ketiga</h3>
+      <p>
+        Aplikasi menggunakan layanan Google. Saat Anda menggunakan peta atau pencarian, permintaan peta, istilah pencarian, dan
+        koordinat yang Anda masukkan atau pilih dapat dikirim ke Google untuk menyediakan ubin peta, geocoding, dan
+        fungsi terkait. Kebijakan Privasi Google berlaku untuk layanan tersebut:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Aplikasi menampilkan iklan melalui Google Mobile Ads SDK (GMA Next-Gen SDK) dan menggunakan Google User
+        Messaging Platform (UMP) untuk persetujuan. Menurut pengungkapan data publik Google, SDK
+        iklan secara otomatis mengumpulkan dan membagikan lokasi perkiraan (alamat IP perangkat,
+        dan lokasi kasar saat pengguna mengizinkannya), interaksi produk pengguna, informasi diagnostik
+        (seperti log kerusakan, waktu peluncuran aplikasi, tingkat macet, dan penggunaan energi), serta pengenal
+        perangkat atau akun (seperti Android advertising ID, app set ID, dan bila berlaku, pengenal
+        yang terkait dengan akun yang masuk di perangkat). Jenis data ini dikumpulkan dan dibagikan untuk
+        tujuan periklanan, analitik, dan pencegahan penipuan. Google menyatakan bahwa data ini dienkripsi
+        saat transit menggunakan TLS. SDK iklan dapat membagikan data kepada mitra periklanan Google.
+        Mengetuk iklan dapat mengarahkan Anda ke situs web atau aplikasi pihak ketiga yang praktik privasinya tidak kami kendalikan.
+      </p>
+      <p>
+        Google Play Billing memproses pembelian. Kami menerima produk dan status pembelian yang diperlukan untuk
+        menyediakan hak Remove Ads dan menyimpannya secara lokal; kami tidak menerima detail kartu pembayaran
+        atau bank Anda secara lengkap. Ketentuan dan praktik privasi Google Play sendiri berlaku untuk pembelian tersebut.
+      </p>
+      <p class="muted">
+        Jika Anda membeli Remove Ads, Aplikasi tidak menginisialisasi SDK iklan pada peluncuran berikutnya.
+        Google Play tetap dapat memproses data pembelian dan akun untuk mengelola hak tersebut.
+      </p>
+
+      <h3>4. Cara kami menggunakan dan membagikan informasi</h3>
+      <p>
+        Kami menggunakan informasi untuk menyediakan fungsi aplikasi, menampilkan iklan, memproses pembelian opsional,
+        menjaga keamanan, menanggapi permintaan, dan mematuhi hukum yang berlaku. Kami tidak menjual
+        informasi pribadi Anda. Kami membagikan informasi terbatas kepada Google dan mitra periklanannya seperti
+        dijelaskan di atas untuk menyediakan iklan, dan kepada Google Play untuk memproses pembelian. Penyedia tersebut dapat
+        memproses informasi berdasarkan kebijakan privasi mereka sendiri.
+      </p>
+
+      <h3>5. Pilihan dan hak Anda</h3>
+      <ul>
+        <li>Anda dapat memberikan atau mencabut izin lokasi, notifikasi, dan izin lainnya di pengaturan Android.</li>
+        <li>Jika UMP mensyaratkannya, halaman Profil Aplikasi menyediakan entri Opsi privasi iklan untuk mengubah atau menarik persetujuan iklan.</li>
+        <li>Anda dapat mereset atau menghapus Android advertising ID menggunakan pengaturan iklan perangkat Anda.</li>
+        <li>Anda dapat menghapus data lokal Aplikasi di pengaturan Android atau menghapus instalasi Aplikasi.</li>
+        <li>Anda dapat memulihkan pembelian Remove Ads melalui Google Play.</li>
+        <li>Bergantung pada tempat tinggal Anda, Anda mungkin memiliki hak untuk mengakses, mengoreksi, menghapus, membatasi, atau menolak pemrosesan, atau untuk menarik persetujuan. Hubungi kami menggunakan detail di bawah. Aplikasi tidak memiliki sistem akun, dan kami tidak memelihara profil pengguna di sisi server, sehingga kami mungkin tidak dapat mengidentifikasi Anda dalam sistem kami. Kami akan menanggapi sesuai ketentuan hukum yang berlaku.</li>
+      </ul>
+
+      <h3>6. Keamanan dan retensi</h3>
+      <p>
+        Data aplikasi lokal disimpan di penyimpanan khusus aplikasi. Layanan jaringan yang digunakan oleh Aplikasi dan SDK-nya
+        menggunakan koneksi terenkripsi, termasuk TLS untuk SDK iklan. Tidak ada metode penyimpanan atau
+        transmisi yang sepenuhnya aman. Kami menyimpan data lokal di perangkat Anda sampai Anda menghapusnya atau
+        menghapus instalasi Aplikasi; penyedia pihak ketiga menyimpan data sesuai kebijakan mereka sendiri.
+      </p>
+
+      <h3>7. Privasi anak</h3>
+      <p>
+        Aplikasi tidak ditujukan untuk anak-anak dan tidak dimaksudkan untuk digunakan oleh anak di bawah usia 13 tahun (atau
+        usia minimum yang lebih tinggi yang disyaratkan oleh hukum lokal Anda). Kami tidak dengan sengaja mengumpulkan
+        informasi pribadi dari anak-anak. Jika Anda yakin seorang anak telah memberikan informasi melalui Aplikasi,
+        hubungi kami dan kami akan mengambil langkah yang semestinya. Iklan dan layanan Google tetap dapat memproses
+        data sebagaimana dijelaskan dalam kebijakan Google.
+      </p>
+
+      <h3>8. Pengguna internasional</h3>
+      <p>
+        Google dan penyedia layanannya dapat memproses informasi di negara selain negara tempat
+        Anda tinggal. Silakan tinjau Kebijakan Privasi Google untuk informasi tentang pemrosesan data
+        internasionalnya. Aplikasi tidak memelihara infrastruktur server internasionalnya sendiri.
+      </p>
+
+      <h3>9. Perubahan kebijakan ini</h3>
+      <p>
+        Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kami akan memublikasikan versi yang diperbarui di sini dan
+        mengubah tanggal berlaku. Jika diwajibkan oleh hukum, kami akan memberikan pemberitahuan tambahan. Penggunaan
+        Aplikasi secara berkelanjutan setelah pembaruan berarti Anda telah membaca kebijakan yang diperbarui.
+      </p>
+
+      <h3>10. Hubungi kami</h3>
+      <p>
+        Pengembang: SmartApp_Team<br>
+        Email: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-vi-VN" class="lang-section" data-lang="vi-VN" lang="vi-VN" dir="ltr">
+<h2>Chính sách quyền riêng tư</h2>
+      <p class="meta">LocationShift (移步) · Gói ứng dụng Android: com.yibu.mocklocation</p>
+      <p class="meta">Ngày hiệu lực: 2026/12/26</p>
+      <p>
+        LocationShift (gọi là “Ứng dụng”) được phát triển và vận hành bởi
+        SmartApp_Team (“chúng tôi”).
+        Chính sách quyền riêng tư này giải thích cách chúng tôi xử lý thông tin khi bạn sử dụng Ứng dụng.
+        Chính sách này không áp dụng cho các dịch vụ của Google, vốn được điều chỉnh bởi các chính sách quyền riêng tư của chính Google.
+      </p>
+
+      <h3>1. Thông tin được lưu trên thiết bị của bạn</h3>
+      <p>
+        Ứng dụng lưu trữ các thông tin sau cục bộ trong bộ nhớ riêng của ứng dụng: địa điểm đã lưu và
+        mục yêu thích, vị trí bạn đã chọn, lịch sử giả lập cục bộ, các tùy chọn như điều khiển
+        nổi và phản hồi xúc giác, quyền lợi Remove Ads và bộ đếm tần suất quảng cáo. Chúng tôi không vận hành
+        máy chủ nhận các thông tin này và không tải chúng lên máy chủ của chúng tôi. Thông tin này vẫn ở trên
+        thiết bị của bạn cho đến khi bạn xóa dữ liệu của Ứng dụng hoặc gỡ cài đặt Ứng dụng. Nếu bạn bật sao lưu Android,
+        thiết bị hoặc nhà cung cấp sao lưu của bạn có thể đưa dữ liệu ứng dụng vào bản sao lưu thiết bị; việc này do
+        cài đặt sao lưu Android của bạn kiểm soát.
+      </p>
+
+      <h3>2. Vị trí và các quyền khác</h3>
+      <p>
+        Ứng dụng yêu cầu quyền vị trí chính xác và gần đúng để hỗ trợ các tính năng vị trí giả lập của
+        Android và quy trình giả lập vị trí. Mã nguồn của chính Ứng dụng không gửi vị trí chính xác thực tế của
+        thiết bị bạn đến các máy chủ do chúng tôi vận hành. Android gắn nhãn các vị trí mô phỏng là vị trí
+        giả lập. SDK quảng cáo có thể xử lý vị trí gần đúng như mô tả bên dưới.
+      </p>
+      <ul>
+        <li>Thông báo được dùng cho trạng thái giả lập ở nền trước; chúng tôi không gửi thông báo tiếp thị.</li>
+        <li>Quyền dịch vụ chạy nền trước và quyền vị trí giúp giữ quá trình giả lập đang hoạt động tiếp tục chạy trong khi được sử dụng.</li>
+        <li>Google Play Billing chỉ được dùng để cung cấp giao dịch mua Remove Ads một lần tùy chọn.</li>
+        <li>Ứng dụng và các SDK tích hợp có thể sử dụng truy cập mạng và advertising ID như mô tả trong chính sách này.</li>
+      </ul>
+
+      <h3>3. Dịch vụ Google và bên thứ ba</h3>
+      <p>
+        Ứng dụng sử dụng các dịch vụ của Google. Khi bạn sử dụng bản đồ hoặc tìm kiếm, các yêu cầu bản đồ, cụm từ tìm kiếm và
+        tọa độ bạn nhập hoặc chọn có thể được gửi đến Google để cung cấp các ô bản đồ, mã hóa địa lý và
+        chức năng liên quan. Chính sách quyền riêng tư của Google áp dụng cho các dịch vụ đó:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Ứng dụng hiển thị quảng cáo thông qua Google Mobile Ads SDK (GMA Next-Gen SDK) và sử dụng Google User
+        Messaging Platform (UMP) để lấy sự đồng ý. Theo công bố dữ liệu công khai của Google, SDK
+        quảng cáo tự động thu thập và chia sẻ vị trí gần đúng (địa chỉ IP của thiết bị,
+        và vị trí thô khi người dùng cho phép), tương tác sản phẩm của người dùng, thông tin chẩn đoán
+        (như nhật ký sự cố, thời gian khởi chạy ứng dụng, tỷ lệ treo và mức sử dụng năng lượng), và mã định danh
+        thiết bị hoặc tài khoản (như Android advertising ID, app set ID và, khi áp dụng, mã định danh
+        liên kết với các tài khoản đăng nhập trên thiết bị). Các loại dữ liệu này được thu thập và chia sẻ cho
+        mục đích quảng cáo, phân tích và ngăn chặn gian lận. Google nêu rõ rằng dữ liệu này được mã hóa
+        khi truyền bằng TLS. SDK quảng cáo có thể chia sẻ dữ liệu với các đối tác quảng cáo của Google.
+        Việc nhấp vào quảng cáo có thể đưa bạn đến một trang web hoặc ứng dụng của bên thứ ba mà chúng tôi không kiểm soát các thực hành quyền riêng tư của họ.
+      </p>
+      <p>
+        Google Play Billing xử lý các giao dịch mua. Chúng tôi nhận được sản phẩm và trạng thái giao dịch mua cần thiết để
+        cung cấp quyền lợi Remove Ads và lưu chúng cục bộ; chúng tôi không nhận được thông tin thẻ thanh toán
+        hoặc ngân hàng đầy đủ của bạn. Các điều khoản và thực hành quyền riêng tư của chính Google Play áp dụng cho giao dịch mua.
+      </p>
+      <p class="muted">
+        Nếu bạn mua Remove Ads, Ứng dụng không khởi tạo SDK quảng cáo trong các lần khởi chạy tiếp theo.
+        Google Play vẫn có thể xử lý dữ liệu giao dịch mua và tài khoản để quản lý quyền lợi này.
+      </p>
+
+      <h3>4. Cách chúng tôi sử dụng và chia sẻ thông tin</h3>
+      <p>
+        Chúng tôi sử dụng thông tin để cung cấp chức năng ứng dụng, hiển thị quảng cáo, xử lý giao dịch mua tùy chọn,
+        duy trì bảo mật, phản hồi các yêu cầu và tuân thủ luật hiện hành. Chúng tôi không bán
+        thông tin cá nhân của bạn. Chúng tôi chia sẻ thông tin hạn chế với Google và các đối tác quảng cáo của họ như
+        mô tả ở trên để cung cấp quảng cáo, và với Google Play để xử lý giao dịch mua. Các nhà cung cấp đó có thể
+        xử lý thông tin theo chính sách quyền riêng tư của riêng họ.
+      </p>
+
+      <h3>5. Lựa chọn và quyền của bạn</h3>
+      <ul>
+        <li>Bạn có thể cấp hoặc thu hồi quyền vị trí, thông báo và các quyền khác trong cài đặt Android.</li>
+        <li>Khi UMP yêu cầu, trang Hồ sơ của Ứng dụng cung cấp mục Tùy chọn quyền riêng tư quảng cáo để thay đổi hoặc rút lại sự đồng ý quảng cáo.</li>
+        <li>Bạn có thể đặt lại hoặc xóa Android advertising ID bằng cài đặt quảng cáo của thiết bị.</li>
+        <li>Bạn có thể xóa dữ liệu cục bộ của Ứng dụng trong cài đặt Android hoặc gỡ cài đặt Ứng dụng.</li>
+        <li>Bạn có thể khôi phục giao dịch mua Remove Ads thông qua Google Play.</li>
+        <li>Tùy thuộc vào nơi bạn sinh sống, bạn có thể có quyền truy cập, chỉnh sửa, xóa, hạn chế hoặc phản đối việc xử lý, hoặc rút lại sự đồng ý. Hãy liên hệ với chúng tôi bằng thông tin chi tiết bên dưới. Ứng dụng không có hệ thống tài khoản và chúng tôi không duy trì hồ sơ người dùng phía máy chủ, vì vậy chúng tôi có thể không thể nhận diện bạn trong hệ thống của mình. Chúng tôi sẽ phản hồi theo quy định của luật hiện hành.</li>
+      </ul>
+
+      <h3>6. Bảo mật và lưu trữ</h3>
+      <p>
+        Dữ liệu ứng dụng cục bộ được lưu trong bộ nhớ riêng của ứng dụng. Các dịch vụ mạng mà Ứng dụng và các SDK của nó sử dụng
+        dùng kết nối được mã hóa, bao gồm TLS đối với SDK quảng cáo. Không có phương thức lưu trữ hoặc
+        truyền tải nào hoàn toàn an toàn. Chúng tôi lưu dữ liệu cục bộ trên thiết bị của bạn cho đến khi bạn xóa dữ liệu hoặc
+        gỡ cài đặt Ứng dụng; các nhà cung cấp bên thứ ba lưu dữ liệu theo chính sách của riêng họ.
+      </p>
+
+      <h3>7. Quyền riêng tư của trẻ em</h3>
+      <p>
+        Ứng dụng không hướng đến trẻ em và không dành cho trẻ em dưới 13 tuổi (hoặc
+        độ tuổi tối thiểu cao hơn do luật địa phương của bạn quy định) sử dụng. Chúng tôi không cố ý thu thập
+        thông tin cá nhân của trẻ em. Nếu bạn tin rằng một trẻ em đã cung cấp thông tin thông qua Ứng dụng,
+        hãy liên hệ với chúng tôi và chúng tôi sẽ thực hiện các bước thích hợp. Quảng cáo và các dịch vụ của Google vẫn có thể xử lý
+        dữ liệu như mô tả trong các chính sách của Google.
+      </p>
+
+      <h3>8. Người dùng quốc tế</h3>
+      <p>
+        Google và các nhà cung cấp dịch vụ của mình có thể xử lý thông tin tại các quốc gia khác với quốc gia nơi
+        bạn sinh sống. Vui lòng xem Chính sách quyền riêng tư của Google để biết thông tin về việc xử lý dữ liệu
+        quốc tế của họ. Ứng dụng không duy trì cơ sở hạ tầng máy chủ quốc tế riêng.
+      </p>
+
+      <h3>9. Thay đổi chính sách này</h3>
+      <p>
+        Chúng tôi có thể cập nhật Chính sách quyền riêng tư này theo thời gian. Chúng tôi sẽ đăng phiên bản cập nhật tại đây và
+        thay đổi ngày hiệu lực. Khi pháp luật yêu cầu, chúng tôi sẽ cung cấp thông báo bổ sung. Việc tiếp tục
+        sử dụng Ứng dụng sau khi cập nhật có nghĩa là bạn đã đọc chính sách đã cập nhật.
+      </p>
+
+      <h3>10. Liên hệ với chúng tôi</h3>
+      <p>
+        Nhà phát triển: SmartApp_Team<br>
+        Email: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-th-TH" class="lang-section" data-lang="th-TH" lang="th-TH" dir="ltr">
+<h2>นโยบายความเป็นส่วนตัว</h2>
+      <p class="meta">LocationShift (移步) · แพ็กเกจแอป Android: com.yibu.mocklocation</p>
+      <p class="meta">วันที่มีผล: 2026/12/26</p>
+      <p>
+        LocationShift (ต่อไปนี้เรียกว่า “แอป”) พัฒนาและดำเนินการโดย
+        SmartApp_Team (“เรา”)
+        นโยบายความเป็นส่วนตัวนี้อธิบายว่าเราจัดการข้อมูลอย่างไรเมื่อคุณใช้แอป
+        นโยบายนี้ไม่ใช้กับบริการของ Google ซึ่งอยู่ภายใต้นโยบายความเป็นส่วนตัวของ Google เอง
+      </p>
+
+      <h3>1. ข้อมูลที่จัดเก็บบนอุปกรณ์ของคุณ</h3>
+      <p>
+        แอปจัดเก็บข้อมูลต่อไปนี้ไว้ในเครื่องในที่จัดเก็บส่วนตัวของแอป: สถานที่ที่บันทึกไว้และ
+        รายการโปรด ตำแหน่งที่คุณเลือก ประวัติการจำลองในเครื่อง การตั้งค่า เช่น ตัวควบคุม
+        ลอยและการตอบสนองแบบสั่น สิทธิ์ Remove Ads และตัวนับความถี่โฆษณา เราไม่ได้ดำเนินการ
+        เซิร์ฟเวอร์ที่รับข้อมูลนี้ และเราไม่อัปโหลดข้อมูลนี้ไปยังเซิร์ฟเวอร์ของเรา ข้อมูลนี้ยังคงอยู่บน
+        อุปกรณ์ของคุณจนกว่าคุณจะล้างข้อมูลของแอปหรือถอนการติดตั้งแอป หากคุณเปิดใช้การสำรองข้อมูล Android
+        อุปกรณ์หรือผู้ให้บริการสำรองข้อมูลของคุณอาจรวมข้อมูลแอปไว้ในการสำรองข้อมูลอุปกรณ์ ซึ่งควบคุมโดย
+        การตั้งค่าการสำรองข้อมูล Android ของคุณ
+      </p>
+
+      <h3>2. ตำแหน่งและสิทธิ์อื่น ๆ</h3>
+      <p>
+        แอปขอสิทธิ์เข้าถึงตำแหน่งที่แม่นยำและตำแหน่งโดยประมาณเพื่อรองรับคุณสมบัติตำแหน่งจำลองของ
+        Android และขั้นตอนการจำลองตำแหน่ง โค้ดของแอปเองไม่ได้ส่งตำแหน่งที่แม่นยำจริงของ
+        อุปกรณ์คุณไปยังเซิร์ฟเวอร์ที่เราดูแล Android ระบุตำแหน่งจำลองอย่างชัดเจนว่าเป็นตำแหน่ง
+        จำลอง. SDK โฆษณาอาจประมวลผลตำแหน่งโดยประมาณตามที่อธิบายด้านล่าง
+      </p>
+      <ul>
+        <li>การแจ้งเตือนใช้สำหรับสถานะการจำลองในเบื้องหน้า เราไม่ส่งการแจ้งเตือนทางการตลาด</li>
+        <li>สิทธิ์สำหรับบริการเบื้องหน้าและตำแหน่งช่วยให้การจำลองที่ทำงานอยู่ยังคงดำเนินต่อไปในขณะที่ใช้งาน</li>
+        <li>Google Play Billing ใช้เพื่อเสนอการซื้อ Remove Ads แบบครั้งเดียวที่เป็นทางเลือกเท่านั้น</li>
+        <li>แอปและ SDK ที่ผสานรวมอาจใช้การเข้าถึงเครือข่ายและ advertising ID ตามที่อธิบายไว้ในนโยบายนี้</li>
+      </ul>
+
+      <h3>3. บริการของ Google และบุคคลภายนอก</h3>
+      <p>
+        แอปใช้บริการของ Google เมื่อคุณใช้แผนที่หรือการค้นหา คำขอแผนที่ คำค้น และ
+        พิกัดที่คุณป้อนหรือเลือกอาจถูกส่งไปยัง Google เพื่อให้บริการไทล์แผนที่ การระบุพิกัดทางภูมิศาสตร์ และ
+        ฟังก์ชันที่เกี่ยวข้อง นโยบายความเป็นส่วนตัวของ Google ใช้กับบริการเหล่านั้น:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        แอปแสดงโฆษณาผ่าน Google Mobile Ads SDK (GMA Next-Gen SDK) และใช้ Google User
+        Messaging Platform (UMP) สำหรับความยินยอม ตามการเปิดเผยข้อมูลสาธารณะของ Google นั้น
+        SDK โฆษณาจะเก็บรวบรวมและแบ่งปันตำแหน่งโดยประมาณโดยอัตโนมัติ (ที่อยู่ IP ของอุปกรณ์
+        และตำแหน่งแบบหยาบเมื่อผู้ใช้อนุญาต) การมีปฏิสัมพันธ์ของผู้ใช้กับผลิตภัณฑ์ ข้อมูลวินิจฉัย
+        (เช่น บันทึกการขัดข้อง เวลาเปิดแอป อัตราการค้าง และการใช้พลังงาน) และตัวระบุ
+        อุปกรณ์หรือบัญชี (เช่น Android advertising ID, app set ID และเมื่อเกี่ยวข้อง ตัวระบุ
+        ที่เชื่อมโยงกับบัญชีที่ลงชื่อเข้าใช้บนอุปกรณ์) ประเภทข้อมูลเหล่านี้ถูกเก็บรวบรวมและแบ่งปันเพื่อ
+        วัตถุประสงค์ด้านโฆษณา การวิเคราะห์ และการป้องกันการฉ้อโกง Google ระบุว่าข้อมูลนี้ถูกเข้ารหัส
+        ระหว่างการรับส่งด้วย TLS. SDK โฆษณาอาจแบ่งปันข้อมูลกับพันธมิตรด้านโฆษณาของ Google
+        การคลิกโฆษณาอาจนำคุณไปยังเว็บไซต์หรือแอปของบุคคลภายนอกที่เราไม่ควบคุมวิธีปฏิบัติด้านความเป็นส่วนตัวของพวกเขา
+      </p>
+      <p>
+        Google Play Billing ประมวลผลการซื้อ เราได้รับผลิตภัณฑ์และสถานะการซื้อที่จำเป็นในการ
+        ให้สิทธิ์ Remove Ads และจัดเก็บไว้ในเครื่อง เราไม่ได้รับข้อมูลบัตรชำระเงิน
+        หรือข้อมูลธนาคารทั้งหมดของคุณ ข้อกำหนดและวิธีปฏิบัติด้านความเป็นส่วนตัวของ Google Play เองใช้กับการซื้อนั้น
+      </p>
+      <p class="muted">
+        หากคุณซื้อ Remove Ads แอปจะไม่เริ่มต้น SDK โฆษณาในการเปิดใช้งานครั้งต่อ ๆ ไป
+        Google Play ยังอาจประมวลผลข้อมูลการซื้อและบัญชีเพื่อจัดการสิทธิ์นั้น
+      </p>
+
+      <h3>4. วิธีที่เราใช้และแบ่งปันข้อมูล</h3>
+      <p>
+        เราใช้ข้อมูลเพื่อให้ฟังก์ชันของแอป แสดงโฆษณา ประมวลผลการซื้อที่เป็นทางเลือก
+        รักษาความปลอดภัย ตอบสนองต่อคำขอ และปฏิบัติตามกฎหมายที่ใช้บังคับ เราไม่ขาย
+        ข้อมูลส่วนบุคคลของคุณ เราแบ่งปันข้อมูลในขอบเขตจำกัดกับ Google และพันธมิตรด้านโฆษณาตามที่
+        อธิบายไว้ข้างต้นเพื่อให้บริการโฆษณา และกับ Google Play เพื่อประมวลผลการซื้อ ผู้ให้บริการเหล่านั้นอาจ
+        ประมวลผลข้อมูลภายใต้นโยบายความเป็นส่วนตัวของตนเอง
+      </p>
+
+      <h3>5. ทางเลือกและสิทธิของคุณ</h3>
+      <ul>
+        <li>คุณสามารถให้หรือเพิกถอนสิทธิ์ตำแหน่ง การแจ้งเตือน และสิทธิ์อื่น ๆ ในการตั้งค่า Android</li>
+        <li>เมื่อ UMP กำหนด หน้าโปรไฟล์ของแอปจะมีรายการ “ตัวเลือกความเป็นส่วนตัวของโฆษณา” สำหรับเปลี่ยนแปลงหรือเพิกถอนความยินยอมด้านโฆษณา</li>
+        <li>คุณสามารถรีเซ็ตหรือลบ Android advertising ID ได้โดยใช้การตั้งค่าโฆษณาของอุปกรณ์</li>
+        <li>คุณสามารถล้างข้อมูลในเครื่องของแอปได้ในการตั้งค่า Android หรือถอนการติดตั้งแอป</li>
+        <li>คุณสามารถกู้คืนการซื้อ Remove Ads ได้ผ่าน Google Play</li>
+        <li>ขึ้นอยู่กับภูมิภาคที่คุณอาศัยอยู่ คุณอาจมีสิทธิ์เข้าถึง แก้ไข ลบ จำกัด หรือคัดค้านการประมวลผล หรือเพิกถอนความยินยอม ติดต่อเราตามรายละเอียดด้านล่าง แอปไม่มีระบบบัญชี และเราไม่ได้ดูแลโปรไฟล์ผู้ใช้ฝั่งเซิร์ฟเวอร์ ดังนั้นเราอาจไม่สามารถระบุตัวตนของคุณในระบบของเราได้ เราจะตอบสนองตามที่กฎหมายที่ใช้บังคับกำหนด</li>
+      </ul>
+
+      <h3>6. ความปลอดภัยและการเก็บรักษา</h3>
+      <p>
+        ข้อมูลแอปในเครื่องถูกจัดเก็บไว้ในที่จัดเก็บส่วนตัวของแอป บริการเครือข่ายที่แอปและ SDK ใช้งานมีการเชื่อมต่อที่เข้ารหัส
+        รวมถึง TLS สำหรับ SDK โฆษณา ไม่มีวิธีการจัดเก็บหรือส่งข้อมูลใดที่
+        ปลอดภัยอย่างสมบูรณ์ เราเก็บข้อมูลในเครื่องไว้บนอุปกรณ์ของคุณจนกว่าคุณจะล้างข้อมูลหรือ
+        ถอนการติดตั้งแอป ผู้ให้บริการภายนอกเก็บข้อมูลตามนโยบายของตนเอง
+      </p>
+
+      <h3>7. ความเป็นส่วนตัวของเด็ก</h3>
+      <p>
+        แอปไม่ได้มุ่งเป้าไปที่เด็ก และไม่ได้ตั้งใจให้เด็กอายุต่ำกว่า 13 ปี (หรือ
+        อายุขั้นต่ำที่สูงกว่าตามที่กฎหมายท้องถิ่นของคุณกำหนด) ใช้งาน เราไม่ได้เก็บข้อมูลส่วนบุคคลจากเด็กโดยรู้ตัว
+        หากคุณเชื่อว่าเด็กได้ให้ข้อมูลผ่านแอปนี้
+        โปรดติดต่อเรา และเราจะดำเนินการที่เหมาะสม การโฆษณาและบริการของ Google ยังอาจประมวลผล
+        ข้อมูลตามที่อธิบายไว้ในนโยบายของ Google
+      </p>
+
+      <h3>8. ผู้ใช้ระหว่างประเทศ</h3>
+      <p>
+        Google และผู้ให้บริการอาจประมวลผลข้อมูลในประเทศอื่นนอกเหนือจากประเทศที่
+        คุณอาศัยอยู่ โปรดดูนโยบายความเป็นส่วนตัวของ Google สำหรับข้อมูลเกี่ยวกับการประมวลผลข้อมูล
+        ระหว่างประเทศ แอปไม่ได้ดูแลโครงสร้างพื้นฐานเซิร์ฟเวอร์ระหว่างประเทศของตนเอง
+      </p>
+
+      <h3>9. การเปลี่ยนแปลงนโยบายนี้</h3>
+      <p>
+        เราอาจปรับปรุงนโยบายความเป็นส่วนตัวนี้เป็นครั้งคราว เราจะเผยแพร่ฉบับที่ปรับปรุงที่นี่และ
+        เปลี่ยนวันที่มีผล หากกฎหมายกำหนด เราจะให้การแจ้งเตือนเพิ่มเติม การใช้แอปต่อ
+        หลังการปรับปรุงถือว่าคุณได้อ่านนโยบายที่ปรับปรุงแล้ว
+      </p>
+
+      <h3>10. ติดต่อเรา</h3>
+      <p>
+        ผู้พัฒนา: SmartApp_Team<br>
+        อีเมล: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-tr-TR" class="lang-section" data-lang="tr-TR" lang="tr-TR" dir="ltr">
+<h2>Gizlilik Politikası</h2>
+      <p class="meta">LocationShift (移步) · Android uygulama paketi: com.yibu.mocklocation</p>
+      <p class="meta">Yürürlük tarihi: 2026/12/26</p>
+      <p>
+        LocationShift (bundan sonra “Uygulama”) SmartApp_Team (“biz”, “bize” veya “bizim”) tarafından
+        geliştirilir ve işletilir.
+        Bu Gizlilik Politikası, Uygulamayı kullandığınızda bilgileri nasıl ele aldığımızı açıklar.
+        Google hizmetleri için geçerli değildir; bu hizmetler Google’ın kendi gizlilik politikalarına tabidir.
+      </p>
+
+      <h3>1. Cihazınızda saklanan bilgiler</h3>
+      <p>
+        Uygulama aşağıdaki bilgileri uygulamaya özel depolamada yerel olarak saklar: kayıtlı yerler ve
+        favoriler, seçtiğiniz konum, yerel simülasyon geçmişi, yüzen kontroller ve dokunsal geri bildirim
+        gibi tercihler, Remove Ads hakkı ve reklam sıklığı sayaçları. Bu bilgileri alan bir sunucu
+        işletmiyoruz ve bunları sunucularımıza yüklemiyoruz. Uygulamanın verilerini temizleyene veya
+        Uygulamayı kaldırana kadar bu bilgiler cihazınızda kalır. Android yedeklemeyi etkinleştirirseniz
+        cihazınız veya yedekleme sağlayıcınız uygulama verilerini bir cihaz yedeğine dahil edebilir;
+        bu, Android yedekleme ayarlarınız tarafından kontrol edilir.
+      </p>
+
+      <h3>2. Konum ve diğer izinler</h3>
+      <p>
+        Uygulama, Android’in sahte konum özelliklerini ve konum simülasyonu iş akışını desteklemek için
+        kesin ve yaklaşık konum izni ister. Uygulamanın kendi kodu, cihazınızın gerçek kesin konumunu
+        tarafımızca işletilen sunuculara göndermez. Android, simüle edilen konumları sahte konumlar
+        olarak etiketler. Reklam SDK’sı, aşağıda açıklandığı gibi yaklaşık konumu işleyebilir.
+      </p>
+      <ul>
+        <li>Bildirimler ön plandaki simülasyon durumu için kullanılır; pazarlama bildirimi göndermeyiz.</li>
+        <li>Ön plan hizmeti ve konum izinleri, etkin bir simülasyonu kullanımda olduğu sürece çalışır durumda tutar.</li>
+        <li>Google Play Billing yalnızca isteğe bağlı tek seferlik Remove Ads satın alımını sunmak için kullanılır.</li>
+        <li>Uygulama ve entegre SDK’lar, bu politikada açıklandığı gibi ağ erişimini ve bir advertising ID’yi kullanabilir.</li>
+      </ul>
+
+      <h3>3. Google hizmetleri ve üçüncü taraflar</h3>
+      <p>
+        Uygulama Google hizmetlerini kullanır. Haritayı veya aramayı kullandığınızda harita istekleri,
+        arama terimleri ve girdiğiniz veya seçtiğiniz koordinatlar, harita döşemeleri, coğrafi kodlama
+        ve ilgili işlevleri sağlamak üzere Google’a gönderilebilir. Google’ın Gizlilik Politikası
+        bu hizmetlere uygulanır:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Uygulama, Google Mobile Ads SDK (GMA Next-Gen SDK) aracılığıyla reklam gösterir ve onay için
+        Google User Messaging Platform (UMP) hizmetini kullanır. Google’ın kamuya açık veri
+        açıklamasına göre reklam SDK’sı yaklaşık konumu (cihazın IP adresi ve kullanıcı izin verdiğinde
+        kaba konum), kullanıcı ürün etkileşimlerini, tanılama bilgilerini (çökme günlükleri, uygulama
+        başlatma süresi, takılma oranı ve enerji kullanımı gibi) ve cihaz veya hesap tanımlayıcılarını
+        (Android advertising ID, app set ID ve uygulanabilir olduğunda cihazda oturum açmış hesaplarla
+        ilişkili tanımlayıcılar gibi) otomatik olarak toplar ve paylaşır. Bu veri türleri reklam, analiz
+        ve dolandırıcılık önleme amaçlarıyla toplanır ve paylaşılır. Google, bu verilerin aktarım sırasında
+        TLS kullanılarak şifrelendiğini belirtir. Reklam SDK’sı, verileri Google’ın reklam ortaklarıyla
+        paylaşabilir. Bir reklama tıklamak, gizlilik uygulamalarını kontrol etmediğimiz üçüncü taraf bir
+        web sitesine veya uygulamaya götürebilir.
+      </p>
+      <p>
+        Google Play Billing satın alımları işler. Remove Ads hakkını sağlamak için gereken ürünü ve
+        satın alma durumunu alır ve bu bilgileri yerel olarak saklarız; tam ödeme kartı veya banka
+        bilgilerinizi almayız. Satın alma, Google Play’in kendi şartlarına ve gizlilik uygulamalarına tabidir.
+      </p>
+      <p class="muted">
+        Remove Ads satın alırsanız Uygulama, sonraki başlatmalarda reklam SDK’sını başlatmaz.
+        Google Play, hakkı yönetmek için satın alma ve hesap verilerini yine de işleyebilir.
+      </p>
+
+      <h3>4. Bilgileri nasıl kullanır ve paylaşırız</h3>
+      <p>
+        Bilgileri uygulama işlevlerini sunmak, reklam göstermek, isteğe bağlı satın alımı işlemek, güvenliği
+        sağlamak, taleplere yanıt vermek ve yürürlükteki yasalara uymak için kullanırız. Kişisel
+        bilgilerinizi satmayız. Yukarıda açıklandığı gibi reklam sunmak için Google ve reklam ortaklarıyla,
+        satın alımları işlemek için Google Play ile sınırlı bilgiler paylaşırız. Bu sağlayıcılar bilgileri
+        kendi gizlilik politikalarına göre işleyebilir.
+      </p>
+
+      <h3>5. Seçimleriniz ve haklarınız</h3>
+      <ul>
+        <li>Android ayarlarında konum, bildirim ve diğer izinleri verebilir veya geri alabilirsiniz.</li>
+        <li>UMP’nin gerektirdiği durumlarda Uygulamanın Profil sayfası, reklam onayını değiştirmek veya geri
+          çekmek için bir Reklam gizliliği seçenekleri girişi sunar.</li>
+        <li>Cihazınızın reklam ayarlarını kullanarak Android advertising ID’sini sıfırlayabilir veya silebilirsiniz.</li>
+        <li>Uygulamanın yerel verilerini Android ayarlarında temizleyebilir veya Uygulamayı kaldırabilirsiniz.</li>
+        <li>Remove Ads satın alımını Google Play üzerinden geri yükleyebilirsiniz.</li>
+        <li>Yaşadığınız yere bağlı olarak verilerinize erişme, bunları düzeltme veya silme, işlemeyi kısıtlama ya da
+          işlemeye itiraz etme veya onayı geri çekme haklarına sahip olabilirsiniz. Aşağıdaki bilgileri kullanarak
+          bizimle iletişime geçin. Uygulamada bir hesap sistemi yoktur ve sunucu tarafında kullanıcı profilleri
+          tutmayız; bu nedenle sistemlerimizde sizi tanımlayamayabiliriz. Yürürlükteki yasanın gerektirdiği şekilde
+          yanıt veririz.</li>
+      </ul>
+
+      <h3>6. Güvenlik ve saklama</h3>
+      <p>
+        Yerel uygulama verileri uygulamaya özel depolamada saklanır. Uygulamanın ve SDK’larının kullandığı ağ
+        hizmetleri, reklam SDK’sı için TLS dahil olmak üzere şifreli bağlantılar kullanır. Hiçbir saklama veya
+        aktarım yöntemi tamamen güvenli değildir. Yerel verileri, siz temizleyene veya Uygulamayı kaldırana
+        kadar cihazınızda tutarız; üçüncü taraf sağlayıcılar verileri kendi politikalarına göre saklar.
+      </p>
+
+      <h3>7. Çocukların gizliliği</h3>
+      <p>
+        Uygulama çocuklara yönelik değildir ve 13 yaşın altındaki çocuklar (veya yerel yasalarınızın
+        gerektirdiği daha yüksek bir asgari yaş) tarafından kullanılmak üzere tasarlanmamıştır.
+        Çocuklardan bilerek kişisel bilgi toplamayız. Bir çocuğun Uygulama aracılığıyla bilgi sağladığını
+        düşünüyorsanız bizimle iletişime geçin; uygun adımları atacağız. Reklam ve Google hizmetleri,
+        Google’ın politikalarında açıklandığı gibi verileri yine de işleyebilir.
+      </p>
+
+      <h3>8. Uluslararası kullanıcılar</h3>
+      <p>
+        Google ve hizmet sağlayıcıları bilgileri, yaşadığınız ülke dışındaki ülkelerde işleyebilir.
+        Uluslararası veri işleme hakkında bilgi için lütfen Google’ın Gizlilik Politikasını inceleyin.
+        Uygulama, kendine ait uluslararası sunucu altyapısı işletmez.
+      </p>
+
+      <h3>9. Bu politikadaki değişiklikler</h3>
+      <p>
+        Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Güncellenmiş sürümü burada yayımlayacak ve
+        yürürlük tarihini değiştireceğiz. Yasanın gerektirdiği durumlarda ek bildirim sağlayacağız.
+        Bir güncellemeden sonra Uygulamayı kullanmaya devam etmeniz, güncellenmiş politikayı okuduğunuz
+        anlamına gelir.
+      </p>
+
+      <h3>10. Bizimle iletişime geçin</h3>
+      <p>
+        Geliştirici: SmartApp_Team<br>
+        E-posta: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-nl-NL" class="lang-section" data-lang="nl-NL" lang="nl-NL" dir="ltr">
+<h2>Privacybeleid</h2>
+      <p class="meta">LocationShift (移步) · Android-app-pakket: com.yibu.mocklocation</p>
+      <p class="meta">Ingangsdatum: 2026/12/26</p>
+      <p>
+        LocationShift (hierna “de App”) wordt ontwikkeld en beheerd door SmartApp_Team (hierna “wij”, “ons” of
+        “onze”). Dit privacybeleid legt uit hoe wij omgaan met informatie wanneer je de app gebruikt. Het is niet
+        van toepassing op diensten van Google; daarvoor geldt het eigen privacybeleid van Google.
+      </p>
+
+      <h3>1. Informatie die op je apparaat wordt opgeslagen</h3>
+      <p>
+        De app slaat de volgende informatie lokaal op in app-eigen opslag: opgeslagen plekken en favorieten, je
+        geselecteerde locatie, lokale simulatiegeschiedenis, voorkeuren zoals zwevende bediening en haptische
+        feedback, het recht op Remove Ads en tellers voor advertentiefrequentie. Wij beheren geen server die deze
+        informatie ontvangt en uploaden deze niet naar onze servers. De informatie blijft op je apparaat staan
+        totdat je de gegevens van de app wist of de app verwijdert. Als je Android-back-up inschakelt, kunnen je
+        apparaat of je back-upprovider appgegevens opnemen in een apparaatback-up; dat wordt bepaald door je
+        Android-back-upinstellingen.
+      </p>
+
+      <h3>2. Locatie en andere machtigingen</h3>
+      <p>
+        De app vraagt om toestemming voor de exacte en de geschatte locatie om de mocklocatiefuncties van Android en
+        het proces van locatiesimulatie te ondersteunen. De eigen code van de app verstuurt de werkelijke exacte
+        locatie van je apparaat niet naar servers die wij beheren. Android markeert gesimuleerde locaties als
+        mocklocaties. De advertentie-SDK kan de geschatte locatie verwerken zoals hieronder beschreven.
+      </p>
+      <ul>
+        <li>Meldingen worden gebruikt voor de status van de simulatie op de voorgrond; wij sturen geen marketingmeldingen.</li>
+        <li>Machtigingen voor voorgrondservices en locatie zorgen ervoor dat een actieve simulatie blijft draaien terwijl deze in gebruik is.</li>
+        <li>Google Play Billing wordt alleen gebruikt om de optionele eenmalige aankoop van Remove Ads aan te bieden.</li>
+        <li>De app en geïntegreerde SDK's kunnen netwerktoegang en een advertising ID gebruiken zoals in dit privacybeleid beschreven.</li>
+      </ul>
+
+      <h3>3. Google-diensten en derden</h3>
+      <p>
+        De app gebruikt Google-diensten. Wanneer je de kaart of de zoekfunctie gebruikt, kunnen kaartverzoeken,
+        zoektermen en coördinaten die je invoert of selecteert naar Google worden verzonden om kaarttegels,
+        geocoding en aanverwante functionaliteit te leveren. Het privacybeleid van Google is van toepassing op deze
+        diensten:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        De app toont advertenties via de Google Mobile Ads SDK (GMA Next-Gen SDK) en gebruikt de
+        Google User Messaging Platform (UMP) voor toestemming. Volgens de openbare gegevensverklaring van
+        Google verzamelt en deelt de advertentie-SDK automatisch de geschatte locatie (het IP-adres van het
+        apparaat en, wanneer de gebruiker dit toestaat, de grove locatie), gebruikersinteracties met producten,
+        diagnostische informatie (zoals crashlogs, app-starttijd, vastloopfrequentie en energieverbruik) en
+        apparaat- of account-ID's (zoals de Android advertising ID, app set ID en, indien van toepassing,
+        identificatoren die zijn gekoppeld aan accounts waarmee op het apparaat is ingelogd). Deze gegevenstypen
+        worden verzameld en gedeeld voor advertenties, analyse en fraudepreventie. Google verklaart dat deze
+        gegevens tijdens de overdracht worden versleuteld met TLS. De advertentie-SDK kan gegevens delen met de
+        advertentiepartners van Google. Als je op een advertentie klikt, kun je terechtkomen op een website of app
+        van een derde waarvan wij de privacypraktijken niet beheren.
+      </p>
+      <p>
+        Google Play Billing verwerkt aankopen. Wij ontvangen het product en de aankoopstatus die nodig zijn om het
+        recht op Remove Ads te bieden, en slaan deze lokaal op; wij ontvangen niet je volledige betaalkaart- of
+        bankgegevens. Op de aankoop zijn de eigen voorwaarden en privacypraktijken van Google Play van toepassing.
+      </p>
+      <p class="muted">
+        Als je Remove Ads koopt, initialiseert de app de advertentie-SDK bij latere starts niet.
+        Google Play kan nog steeds aankoop- en accountgegevens verwerken om het recht te beheren.
+      </p>
+
+      <h3>4. Hoe wij informatie gebruiken en delen</h3>
+      <p>
+        Wij gebruiken informatie om de functionaliteit van de app te bieden, advertenties te tonen, de optionele
+        aankoop te verwerken, de beveiliging te waarborgen, op verzoeken te reageren en aan toepasselijk recht te
+        voldoen. Wij verkopen je persoonsgegevens niet. Wij delen beperkte informatie met Google en zijn
+        advertentiepartners, zoals hierboven beschreven, om advertenties te bieden, en met Google Play om aankopen te
+        verwerken. Die aanbieders kunnen informatie verwerken volgens hun eigen privacybeleid.
+      </p>
+
+      <h3>5. Je keuzes en rechten</h3>
+      <ul>
+        <li>Je kunt locatie-, meldings- en andere machtigingen in de Android-instellingen verlenen of intrekken.</li>
+        <li>Waar UMP dit vereist, biedt de pagina “Profiel” van de app de optie “Privacyopties voor advertenties” om je toestemming voor advertenties te wijzigen of in te trekken.</li>
+        <li>Je kunt de Android advertising ID opnieuw instellen of verwijderen via de advertentie-instellingen van je apparaat.</li>
+        <li>Je kunt de lokale gegevens van de app wissen in de Android-instellingen of de app verwijderen.</li>
+        <li>Je kunt de aankoop van Remove Ads herstellen via Google Play.</li>
+        <li>Afhankelijk van waar je woont, heb je mogelijk recht op inzage, correctie, verwijdering, beperking van de verwerking of bezwaar daartegen, of op intrekking van toestemming. Neem contact met ons op via de onderstaande gegevens. De app heeft geen accountsysteem en wij onderhouden geen gebruikersprofielen op servers, dus wij kunnen je mogelijk niet identificeren in onze systemen. Wij reageren zoals het toepasselijke recht vereist.</li>
+      </ul>
+
+      <h3>6. Beveiliging en bewaring</h3>
+      <p>
+        Lokale appgegevens worden opgeslagen in app-eigen opslag. Netwerkdiensten die de app en zijn SDK's gebruiken,
+        maken gebruik van versleutelde verbindingen, waaronder TLS voor de advertentie-SDK. Geen enkele methode voor
+        opslag of overdracht is volledig beveiligd. Wij bewaren lokale gegevens op je apparaat totdat je deze wist of
+        de app verwijdert; externe aanbieders bewaren gegevens volgens hun eigen beleid.
+      </p>
+
+      <h3>7. Privacy van kinderen</h3>
+      <p>
+        De app is niet gericht op kinderen en is niet bedoeld voor gebruik door kinderen onder de 13 jaar (of een
+        hogere minimumleeftijd die op grond van je lokale recht vereist is). Wij verzamelen niet bewust
+        persoonsgegevens van kinderen. Als je denkt dat een kind via de app informatie heeft verstrekt, neem dan
+        contact met ons op en wij zullen passende stappen ondernemen. Advertenties en diensten van Google kunnen
+        gegevens nog steeds verwerken zoals beschreven in het beleid van Google.
+      </p>
+
+      <h3>8. Internationale gebruikers</h3>
+      <p>
+        Google en zijn dienstverleners kunnen informatie verwerken in andere landen dan het land waar je woont.
+        Raadpleeg het privacybeleid van Google voor informatie over de internationale gegevensverwerking door Google.
+        De app onderhoudt geen eigen internationale serverinfrastructuur.
+      </p>
+
+      <h3>9. Wijzigingen van dit beleid</h3>
+      <p>
+        Wij kunnen dit privacybeleid van tijd tot tijd bijwerken. Wij plaatsen de bijgewerkte versie hier en passen de
+        ingangsdatum aan. Waar dit wettelijk vereist is, geven wij aanvullende kennisgeving. Als je de app na een update
+        blijft gebruiken, betekent dit dat je het bijgewerkte beleid hebt gelezen.
+      </p>
+
+      <h3>10. Contact</h3>
+      <p>
+        Ontwikkelaar: SmartApp_Team<br>
+        E-mail: smartapp_2026@foxmail.com</p>
+    </section>
+
+    <section id="lang-pl-PL" class="lang-section" data-lang="pl-PL" lang="pl-PL" dir="ltr">
+<h2>Polityka prywatności</h2>
+      <p class="meta">LocationShift (移步) · Pakiet aplikacji na Androida: com.yibu.mocklocation</p>
+      <p class="meta">Data wejścia w życie: 2026/12/26</p>
+      <p>
+        LocationShift („Aplikacja”) jest rozwijana i obsługiwana przez
+        SmartApp_Team („my”, „nas” lub „nasz”).
+        Niniejsza Polityka prywatności wyjaśnia, w jaki sposób przetwarzamy informacje podczas korzystania z Aplikacji.
+        Nie dotyczy usług Google, które podlegają własnym politykom prywatności Google.
+      </p>
+
+      <h3>1. Informacje przechowywane na twoim urządzeniu</h3>
+      <p>
+        Aplikacja przechowuje lokalnie w prywatnej pamięci aplikacji następujące informacje: zapisane miejsca i
+        ulubione, wybraną lokalizację, lokalną historię symulacji, preferencje, takie jak pływające
+        elementy sterujące i wibracje, uprawnienie Remove Ads oraz liczniki częstotliwości reklam. Nie prowadzimy
+        serwera, który otrzymuje te informacje, i nie przesyłamy ich na nasze serwery. Pozostają one na
+        twoim urządzeniu, dopóki nie wyczyścisz danych Aplikacji lub nie odinstalujesz Aplikacji. Jeśli włączysz kopię zapasową
+        Androida, twoje urządzenie lub dostawca kopii zapasowej może uwzględnić dane aplikacji w kopii zapasowej urządzenia; jest kontrolowane
+        przez twoje ustawienia kopii zapasowej Androida.
+      </p>
+
+      <h3>2. Lokalizacja i inne uprawnienia</h3>
+      <p>
+        Aplikacja prosi o uprawnienie do dokładnej i przybliżonej lokalizacji, aby obsługiwać funkcje symulacji lokalizacji
+        Androida i proces symulacji lokalizacji. Własny kod Aplikacji nie wysyła prawdziwej, dokładnej lokalizacji
+        twojego urządzenia na serwery przez nas obsługiwane. Android oznacza symulowane lokalizacje jako „symulacja lokalizacji”.
+        SDK reklamowy może przetwarzać przybliżoną lokalizację, jak opisano poniżej.
+      </p>
+      <ul>
+        <li>Powiadomienia służą do wyświetlania stanu symulacji działającej na pierwszym planie; nie wysyłamy powiadomień marketingowych.</li>
+        <li>Uprawnienia do usługi działającej na pierwszym planie i do lokalizacji utrzymują aktywną symulację w działaniu, dopóki jest używana.</li>
+        <li>Google Play Billing jest używany wyłącznie do oferowania opcjonalnego jednorazowego zakupu Remove Ads.</li>
+        <li>Aplikacja i zintegrowane SDK mogą korzystać z dostępu do sieci oraz advertising ID, jak opisano w niniejszej polityce.</li>
+      </ul>
+
+      <h3>3. Usługi Google i podmioty trzecie</h3>
+      <p>
+        Aplikacja korzysta z usług Google. Podczas korzystania z mapy lub wyszukiwania żądania map, wyszukiwane hasła oraz
+        wprowadzone lub wybrane współrzędne mogą być wysyłane do Google w celu udostępnienia kafelków mapy, geokodowania
+        i powiązanych funkcji. Do tych usług ma zastosowanie Polityka prywatności Google:
+        <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+      <p>
+        Aplikacja wyświetla reklamy za pośrednictwem Google Mobile Ads SDK (GMA Next-Gen SDK) i korzysta z Google User Messaging Platform (UMP) w celu uzyskania zgody. Zgodnie z publicznymi informacjami Google dotyczącymi ujawniania danych,
+        SDK reklamowy automatycznie zbiera i udostępnia przybliżoną lokalizację (adres IP urządzenia oraz zgrubną
+        lokalizację, gdy użytkownik na to zezwoli), interakcje użytkownika z produktami, informacje diagnostyczne
+        (takie jak dzienniki awarii, czas uruchomienia aplikacji, współczynnik zawieszeń i zużycie energii) oraz
+        identyfikatory urządzenia lub konta (takie jak Android advertising ID, app set ID i, w stosownych przypadkach,
+        identyfikatory powiązane z kontami zalogowanymi na urządzeniu). Te typy danych są zbierane i udostępniane do
+        celów reklamowych, analitycznych i zapobiegania oszustwom. Google stwierdza, że dane te są szyfrowane podczas
+        przesyłania za pomocą TLS. SDK reklamowy może udostępniać dane partnerom reklamowym Google. Kliknięcie reklamy
+        może przenieść cię do witryny lub aplikacji podmiotu trzeciego, których praktyk dotyczących prywatności nie kontrolujemy.
+      </p>
+      <p>
+        Google Play Billing przetwarza zakupy. Otrzymujemy informacje o produkcie i statusie zakupu potrzebne do
+        zapewnienia uprawnienia Remove Ads i przechowujemy je lokalnie; nie otrzymujemy pełnych danych twojej karty
+        płatniczej ani danych bankowych. Do zakupu mają zastosowanie własne warunki i praktyki Google Play w zakresie prywatności.
+      </p>
+      <p class="muted">
+        Jeśli kupisz Remove Ads, Aplikacja nie inicjuje SDK reklamowego przy kolejnych uruchomieniach.
+        Google Play może nadal przetwarzać dane dotyczące zakupu i konta w celu zarządzania uprawnieniem.
+      </p>
+
+      <h3>4. Jak wykorzystujemy i udostępniamy informacje</h3>
+      <p>
+        Wykorzystujemy informacje do zapewnienia funkcjonalności aplikacji, wyświetlania reklam, przetwarzania opcjonalnego zakupu,
+        utrzymania bezpieczeństwa, odpowiadania na żądania i przestrzegania obowiązującego prawa. Nie sprzedajemy twoich
+        danych osobowych. Udostępniamy ograniczone informacje Google i jego partnerom reklamowym, jak opisano powyżej,
+        w celu wyświetlania reklam, oraz Google Play w celu przetwarzania zakupów. Ci dostawcy mogą przetwarzać informacje
+        zgodnie z własnymi politykami prywatności.
+      </p>
+
+      <h3>5. Twoje wybory i prawa</h3>
+      <ul>
+        <li>Możesz przyznać lub cofnąć uprawnienia do lokalizacji, powiadomień i inne uprawnienia w ustawieniach Androida.</li>
+        <li>Jeśli wymaga tego UMP, strona Profil w Aplikacji udostępnia pozycję „Ustawienia prywatności reklam” umożliwiającą zmianę lub wycofanie zgody na reklamy.</li>
+        <li>Możesz zresetować lub usunąć Android advertising ID w ustawieniach reklam twojego urządzenia.</li>
+        <li>Możesz wyczyścić lokalne dane Aplikacji w ustawieniach Androida lub odinstalować Aplikację.</li>
+        <li>Możesz przywrócić zakup Remove Ads za pośrednictwem Google Play.</li>
+        <li>W zależności od miejsca zamieszkania możesz mieć prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub sprzeciwu wobec przetwarzania, a także do wycofania zgody. Skontaktuj się z nami, korzystając z poniższych danych. Aplikacja nie ma systemu kont, a my nie prowadzimy profili użytkowników po stronie serwera, dlatego możemy nie być w stanie zidentyfikować cię w naszych systemach. Odpowiemy zgodnie z wymogami obowiązującego prawa.</li>
+      </ul>
+
+      <h3>6. Bezpieczeństwo i przechowywanie</h3>
+      <p>
+        Lokalne dane aplikacji są przechowywane w prywatnej pamięci aplikacji. Usługi sieciowe wykorzystywane przez Aplikację
+        i jej SDK korzystają z zaszyfrowanych połączeń, w tym TLS w przypadku SDK reklamowego. Żadna metoda przechowywania
+        ani przesyłania nie jest w pełni bezpieczna. Przechowujemy lokalne dane na twoim urządzeniu, dopóki ich nie wyczyścisz lub
+        nie odinstalujesz Aplikacji; dostawcy zewnętrzni przechowują dane zgodnie z własnymi politykami.
+      </p>
+
+      <h3>7. Prywatność dzieci</h3>
+      <p>
+        Aplikacja nie jest skierowana do dzieci i nie jest przeznaczona do użytku przez dzieci poniżej 13. roku życia (lub
+        wyższego minimalnego wieku wymaganego przez lokalne prawo). Nie zbieramy świadomie danych osobowych od dzieci.
+        Jeśli uważasz, że dziecko przekazało informacje za pośrednictwem Aplikacji, skontaktuj się z nami, a my podejmiemy
+        odpowiednie kroki. Reklamy i usługi Google mogą nadal przetwarzać dane, jak opisano w politykach Google.
+      </p>
+
+      <h3>8. Użytkownicy z innych krajów</h3>
+      <p>
+        Google i jego dostawcy usług mogą przetwarzać informacje w krajach innych niż kraj, w którym mieszkasz. Zapoznaj się
+        z Polityką prywatności Google, aby uzyskać informacje o międzynarodowym przetwarzaniu danych. Aplikacja nie utrzymuje
+        własnej międzynarodowej infrastruktury serwerowej.
+      </p>
+
+      <h3>9. Zmiany w niniejszej polityce</h3>
+      <p>
+        Możemy od czasu do czasu aktualizować niniejszą Politykę prywatności. Opublikujemy zaktualizowaną wersję tutaj i
+        zmienimy datę wejścia w życie. Jeśli wymaga tego prawo, zapewnimy dodatkowe powiadomienie. Dalsze korzystanie z
+        Aplikacji po aktualizacji oznacza, że zapoznałeś się z zaktualizowaną polityką.
+      </p>
+
+      <h3>10. Skontaktuj się z nami</h3>
+      <p>
+        Deweloper: SmartApp_Team<br>
+        E-mail: smartapp_2026@foxmail.com</p>
+    </section>
   </div>
 
   <p class="footer">LocationShift / 移步 · Privacy Policy · 2026/12/26</p>
 </main>
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.lang-section'));
+  var byCode = {};
+  var available = [];
+  sections.forEach(function (section) {
+    var code = section.getAttribute('data-lang');
+    byCode[code] = section;
+    available.push(code);
+  });
+  var select = document.getElementById('language-select');
+  var subtitle = document.getElementById('policy-subtitle');
+  var baseMap = {
+    en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', de: 'de-DE',
+    nl: 'nl-NL', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR',
+    ru: 'ru-RU', pl: 'pl-PL', ar: 'ar', tr: 'tr-TR', hi: 'hi-IN',
+    id: 'id-ID', 'in': 'id-ID', vi: 'vi-VN', th: 'th-TH'
+  };
+
+  function normalize(code) {
+    if (!code) return null;
+    var lower = String(code).toLowerCase();
+    for (var i = 0; i < available.length; i++) {
+      if (available[i].toLowerCase() === lower) return available[i];
+    }
+    return null;
+  }
+
+  function detect() {
+    var prefs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var tag = String(prefs[i] || '').toLowerCase().replace(/_/g, '-');
+      if (tag.indexOf('zh') === 0) {
+        if (tag.indexOf('-hk') >= 0 || tag.indexOf('-mo') >= 0) return 'zh-HK';
+        if (tag.indexOf('-tw') >= 0 || tag.indexOf('-hant') >= 0) return 'zh-TW';
+        return 'zh-CN';
+      }
+      var base = tag.split('-')[0];
+      if (baseMap[base]) return baseMap[base];
+    }
+    return 'en-US';
+  }
+
+  function apply(code, updateUrl) {
+    var target = normalize(code) || 'en-US';
+    sections.forEach(function (section) {
+      section.classList.toggle('active', section.getAttribute('data-lang') === target);
+    });
+    document.documentElement.lang = target;
+    select.value = target;
+    var heading = byCode[target].querySelector('h2');
+    if (heading) {
+      var title = heading.textContent.trim();
+      document.title = title + ' — LocationShift';
+      if (subtitle) subtitle.textContent = title;
+    }
+    if (updateUrl) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', target);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {
+        // Static file previews may disallow history updates; language selection still works.
+      }
+    }
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var requested = normalize(params.get('lang'));
+  apply(requested || detect(), false);
+  select.addEventListener('change', function () {
+    apply(select.value, true);
+  });
+  window.addEventListener('popstate', function () {
+    var lang = normalize(new URLSearchParams(window.location.search).get('lang'));
+    if (lang) apply(lang, false);
+  });
+})();
+</script>
 </body>
 </html>
+
